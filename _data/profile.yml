@@ -7,18 +7,14 @@ city: "Cuernavaca, Morelos, Mexico"
 intro: "I am Miguel, a PhD student in cosmology at the Instituto de Ciencias Físicas, UNAM, in Cuernavaca, Mexico."
 email: "miguel_zapata@icf.unam.mx"
 advisor: "Prof. Dr. J. Alberto Vazquez"
-photo:
-  todo: "a photo of me, at least 1000 px wide"
+# photo: hidden on 2026-12-29 at Miguel's request. To show one: photo: {src: "/assets/img/me.jpg", alt: "..."}
 
 links:
   - name: GitHub
     url: "https://github.com/mazapataa"
   - name: Google Scholar
     url: "https://scholar.google.com/citations?user=PS_CX0AAAAAJ"
-  - name: ORCID
-    todo: "ORCID iD"
-  - name: CV
-    todo: "CV as PDF"
+# ORCID and CV PDF hidden on 2026-12-29 at Miguel's request. Add as {name: ORCID, url: ...} and {name: CV, url: "/assets/cv.pdf"}.
 
 # First paragraph is shown large.
 about:
