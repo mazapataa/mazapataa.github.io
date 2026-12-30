@@ -8,7 +8,7 @@
       <h3><a href="{% if p.doi %}https://doi.org/{{ p.doi }}{% else %}https://arxiv.org/abs/{{ p.arxiv }}{% endif %}">{{ p.title | escape }}</a></h3>
       <p class="by">{% for a in p.authors %}<span class="nm">{% if a == me %}<b>{{ a | escape }}</b>{% else %}{{ a | escape }}{% endif %}{% unless forloop.last %},</span> {% else %}</span>{% endunless %}{% endfor %}</p>
       <p>{{ p.summary | escape }}</p>
-      <p class="ref">{% if p.journal %}<span>{{ p.journal | escape }}</span><a href="https://arxiv.org/abs/{{ p.arxiv }}">arXiv:{{ p.arxiv }}</a>{% else %}<span>arXiv:{{ p.arxiv }}, {{ p.submitted | date: "%B %Y" }}</span>{% endif %}<button class="link bib" data-bib="{{ forloop.index0 }}"><span class="now">Copy BibTeX</span><span class="room">Copy BibTeX</span><span class="room">Copied</span><span class="room">Copy failed</span></button></p>
+      <p class="ref">{% if p.journal %}<span class="venue">{{ p.journal | escape }}</span><a href="https://arxiv.org/abs/{{ p.arxiv }}">arXiv:{{ p.arxiv }}</a>{% else %}<span class="venue">arXiv:{{ p.arxiv }}, {{ p.submitted | date: "%B %Y" }}</span>{% endif %}<button class="link bib" data-bib="{{ forloop.index0 }}"><span class="now">Copy BibTeX</span><span class="room">Copy BibTeX</span><span class="room">Copied</span><span class="room">Copy failed</span></button></p>
     </article>
     {%- endfor %}
     {%- if scholar.url %}

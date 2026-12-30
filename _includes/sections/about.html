@@ -6,7 +6,7 @@
     {%- if a.todo %}
     <p class="todo">To add: {{ a.todo | escape }}.</p>
     {%- else %}
-    <p{% if forloop.first %} class="big"{% endif %}>{{ a.text | escape }}</p>
+    <p{% if forloop.first %} class="big"{% endif %}>{{ a.text | escape | replace: "[[", '<strong class="hl code">' | replace: "]]", "</strong>" | replace: "[", '<strong class="hl">' | replace: "]", "</strong>" }}</p>
     {%- endif %}
     {%- endfor %}
     {%- if p.photo.todo %}
