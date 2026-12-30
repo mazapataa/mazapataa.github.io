@@ -1,0 +1,77 @@
+---
+layout: default
+title: CV
+permalink: /cv/
+class: cv
+description: "CV of Miguel A. Zapata, PhD student in cosmology at ICF-UNAM: education, papers and code."
+---
+{%- comment -%} Built from the same _data files as the front page. Black on white, no particles; prints on two A4 pages at most. {%- endcomment -%}
+{%- assign p = site.data.profile -%}
+{%- assign me = p.name -%}
+{%- assign pdf = p.links | where: "name", "CV" | first -%}
+<main id="content" class="cvdoc">
+  <div class="cvhead">
+    <h1>{{ p.name | escape }}</h1>
+    <p>{{ p.role | escape }}, {{ p.institute | escape }}. {{ p.city | escape }}.</p>
+    <p class="cvlinks"><a href="mailto:{{ p.email }}">{{ p.email }}</a>
+      {%- for l in p.links %}{% if l.url and l.name != "CV" %}<a href="{{ l.url }}">{{ l.url | remove_first: "https://" | remove_first: "www." }}</a>{% endif %}{% endfor %}
+      {%- if pdf.url %}<a href="{{ pdf.url | relative_url }}">CV as PDF</a>{% endif %}</p>
+    {%- assign missing = p.links | where_exp: "l", "l.todo" | map: "todo" -%}
+    {%- if missing.size > 0 %}
+    <p class="todo">To add: {{ missing | join: ", " }}.</p>
+    {%- endif %}
+  </div>
+
+  <section aria-labelledby="c1">
+    <h2 id="c1">Research</h2>
+    {%- for a in p.about %}
+    {%- if a.todo %}
+    <p class="todo">To add: {{ a.todo | escape }}.</p>
+    {%- else %}
+    <p>{{ a.text | escape }}</p>
+    {%- endif %}
+    {%- endfor %}
+  </section>
+
+  <section aria-labelledby="c2">
+    <h2 id="c2">Education</h2>
+    <ul class="rows">
+      {%- for e in site.data.education %}
+      <li><b>{{ e.degree | escape }}</b><span>{{ e.place | escape }}{% if e.todo %}<em class="todo">To add: {{ e.todo | escape }}.</em>{% endif %}</span></li>
+      {%- endfor %}
+    </ul>
+  </section>
+
+  <section aria-labelledby="c3">
+    <h2 id="c3">Papers</h2>
+    <ol class="cvpapers">
+      {%- for x in site.data.papers %}
+      <li><span class="by">{% for a in x.authors %}<span class="nm">{% if a == me %}<b>{{ a | escape }}</b>{% else %}{{ a | escape }}{% endif %}{% unless forloop.last %},</span> {% else %}</span>{% endunless %}{% endfor %}.</span>
+        <cite>{{ x.title | escape }}.</cite>
+        <span class="ref">{% if x.journal %}{{ x.journal | escape }}. <a href="https://doi.org/{{ x.doi }}">doi:{{ x.doi }}</a>. {% else %}Preprint, {{ x.submitted | date: "%B %Y" }}. {% endif %}<a href="https://arxiv.org/abs/{{ x.arxiv }}">arXiv:{{ x.arxiv }}</a></span></li>
+      {%- endfor %}
+    </ol>
+  </section>
+
+  <section aria-labelledby="c4">
+    <h2 id="c4">Code</h2>
+    <ul class="rows">
+      {%- for c in site.data.code %}
+      <li><a href="{{ c.url }}">{{ c.name | escape }}</a><span>{{ c.text | escape }}</span></li>
+      {%- endfor %}
+    </ul>
+  </section>
+
+  <section aria-labelledby="c5">
+    <h2 id="c5">Talks, schools, teaching and awards</h2>
+    <ul class="rows">
+      {%- for t in site.data.talks %}
+      {%- if t.todo %}
+      <li><span><em class="todo">To add: {{ t.todo | escape }}.</em></span></li>
+      {%- else %}
+      <li><time datetime="{{ t.date }}">{{ t.date | append: "-01" | date: "%B %Y" }}</time><span>{{ t.title | escape }}{% if t.place %}, {{ t.place | escape }}{% endif %}</span></li>
+      {%- endif %}
+      {%- endfor %}
+    </ul>
+  </section>
+</main>

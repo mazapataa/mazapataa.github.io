@@ -16,11 +16,13 @@
     --glass: #0c0d0f; --ink: #eceeea; --soft: #a3a8ab; --line: #34383b; --mark: #ff6170; --on-mark: #16080a;
   }
 }
+/* The CV: black on white in either plate. Same specificity as the plate rules above, so it comes after them. */
+:root.cv { color-scheme: light; --glass: #fff; --ink: #000; --soft: #3d4146; --line: #c9ccc8; --mark: #c4122f; --on-mark: #fff; }
 [hidden] { display: none !important; }
 * { box-sizing: border-box; min-width: 0; }
 html { background: var(--glass); scroll-padding-top: 2rem; -webkit-text-size-adjust: 100%; }
 body {
-  margin: 0; color: var(--ink); overflow-x: clip;
+  margin: 0; color: var(--ink); overflow-x: clip; overflow-wrap: break-word;
   font: 400 1.0625rem/1.6 "Public Sans", system-ui, sans-serif;
 }
 canvas#field, canvas#axes { position: fixed; top: 0; left: 0; width: 100%; height: 100vh; height: 100lvh; z-index: -1; pointer-events: none; }
@@ -38,7 +40,8 @@ canvas#field, canvas#axes { position: fixed; top: 0; left: 0; width: 100%; heigh
 .skip { position: absolute; left: -99rem; }
 .skip:focus { left: 1rem; top: 1rem; z-index: 5; background: var(--ink); color: var(--glass); padding: .6rem 1rem; }
 h1, h2, h3 { font-weight: 630; line-height: 1.08; margin: 0; text-wrap: balance; }
-h1 { font-size: clamp(2.3rem, 5.4vw, 5rem); letter-spacing: -.022em; line-height: 1.02; }
+h1 { font-size: clamp(min(2.3rem, 12vw), 5.4vw, 5rem);   /* at 200% text the headline still fits 320 px */
+  overflow-wrap: break-word; letter-spacing: -.022em; line-height: 1.02; }
 h2 { font-size: clamp(1.75rem, 3vw, 2.75rem); letter-spacing: -.014em; }
 h3 { font-size: 1.25rem; line-height: 1.3; text-wrap: pretty; }
 p { margin: 0; text-wrap: pretty; }
@@ -118,13 +121,15 @@ dd { margin: 0; font-size: clamp(1.5rem, 2.4vw, 2.125rem); font-weight: 630; lin
 .papers article { display: grid; gap: .55rem; padding-bottom: 1.6rem; }
 .by, .ref { font-size: .9375rem; color: var(--soft); }
 .by b { color: var(--ink); font-weight: 630; }
-.nm { white-space: nowrap; }   /* a name never breaks in the middle: Özgür Akarsu, Garcia-Arroyo */
+.nm { display: inline-block; }   /* a name moves to the next line whole (Özgür Akarsu, Garcia-Arroyo); only a name wider than the line wraps */
 .ref { display: flex; flex-wrap: wrap; gap: .3rem 1.4rem; }
+.ref a, .cvlinks a, .cvpapers a, .rows li > a { overflow-wrap: anywhere; }   /* DOIs and repo names at 200% text on 320 px */
 .rows { list-style: none; margin: 0; padding: 0; display: grid; gap: 1.5rem; }
 .rows li { display: grid; grid-template-columns: 11.5rem minmax(0, 1fr); gap: .2rem 1.5rem; }
 .rows li > :first-child { font-weight: 630; justify-self: start; }
 .rows em.todo { margin-top: .4rem; }
 .rows em.todo:first-child { margin-top: 0; }
+.rows li > :only-child { grid-column: 1 / -1; font-weight: 400; }   /* a row that is only a to-do note */
 .end { min-height: 80svh; display: grid; align-content: end; padding-bottom: clamp(2.5rem, 6vw, 5rem); }
 .links { display: flex; flex-wrap: wrap; gap: .8rem 1.6rem; align-items: center; }
 
@@ -151,6 +156,41 @@ dd { margin: 0; font-size: clamp(1.5rem, 2.4vw, 2.125rem); font-weight: 630; lin
   #post { aspect-ratio: 1; }
   .rows li { grid-template-columns: minmax(0, 1fr); }
   #sdesc { min-height: 0; }
+}
+/* Touch: every control at least 44 px high. Inline links keep their line; their tap area grows instead. */
+@media (pointer: coarse) {
+  .link, summary { padding-block: .65rem; }
+  .link { margin-block: -.65rem; }
+  input[type=range] { height: 2.75rem; }
+  .links a, .rows li > a, .ref a, .papers h3 a, .papers > p > a, .big > a, .cvlinks a, .cvpapers a { display: inline-block; padding-block: .7rem; margin-block: -.7rem; }
+}
+
+/* CV */
+.cvdoc { max-width: 48rem; padding: clamp(1.5rem, 5vw, 3.5rem) var(--gutter) 4rem; display: grid; gap: 2.4rem; }
+.cvdoc h1 { font-size: clamp(2.2rem, 5vw, 3.25rem); }
+.cvdoc h2 { font-size: 1.375rem; letter-spacing: 0; margin-bottom: .9rem; padding-bottom: .4rem; border-bottom: 1px solid var(--line); }
+.cvhead { display: grid; gap: .7rem; }
+.cvlinks { display: flex; flex-wrap: wrap; gap: .3rem 1.4rem; }
+.cvdoc section > p + p { margin-top: .6rem; }
+.cvdoc .rows { gap: .9rem; }
+.cvpapers { margin: 0; padding-left: 1.4rem; display: grid; gap: .9rem; }
+.cvpapers li > * { display: block; }
+.cvpapers cite { font-style: normal; font-weight: 560; }
+@media (max-width: 560px) { .cvdoc .rows li { grid-template-columns: minmax(0, 1fr); } }
+@page { size: A4; margin: 15mm 17mm; }
+@media print {
+  .skip, .top { display: none; }
+  body { font-size: 10pt; line-height: 1.45; }
+  .cvdoc { padding: 0; max-width: none; gap: 6mm; }
+  .cvdoc h1 { font-size: 22pt; }
+  .cvdoc h2 { font-size: 12pt; margin-bottom: 2.5mm; }
+  .cvdoc .rows { gap: 2mm; }
+  .cvdoc .by, .cvdoc .ref { font-size: inherit; }
+  .cvpapers { gap: 2.5mm; }
+  .todo { font-size: 9pt; padding: 1mm 2mm; }
+  .cvdoc a { text-decoration: none; }
+  section, li { break-inside: avoid; }
+  h2 { break-after: avoid; }
 }
 @media (prefers-reduced-motion: reduce) {   /* no movement: the press answers with a tint instead of a scale */
   .btn, .seg button { transition: background-color 160ms ease, border-color 160ms ease, color 160ms ease, opacity 160ms ease; }

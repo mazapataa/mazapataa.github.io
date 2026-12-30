@@ -11,7 +11,6 @@ baseurl: ""
 
 plugins:
   - jekyll-sitemap
-  - jekyll-seo-tag
 
 # Setting exclude replaces Jekyll's default list, so the defaults are repeated here.
 exclude:
