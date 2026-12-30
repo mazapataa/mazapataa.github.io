@@ -1,0 +1,11 @@
+# Public repositories only, each checked without logging in on 2026-12-29.
+# Ask before adding another one.
+- name: EDE
+  url: "https://github.com/mazapataa/EDE"
+  text: "CLASS, modified to include early dark energy and a CPL late-time equation of state. I used it for the Early against Late paper."
+- name: HolographicDE
+  url: "https://github.com/mazapataa/HolographicDE"
+  text: "Resources and code for the standard holographic dark energy model and some extensions."
+- name: sbi_misspecification
+  url: "https://github.com/mazapataa/sbi_misspecification"
+  text: "What happens to simulation-based inference when the simulator is wrong, studied on cheap toy models that mimic cosmological data."

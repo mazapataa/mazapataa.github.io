@@ -1,0 +1,26 @@
+<section class="text wide" id="lab" aria-labelledby="t3">
+  <div data-clear class="panel">
+    <h2 id="t3">Infer a universe</h2>
+    <noscript><p class="nojs">The demo runs in your browser and needs JavaScript.</p></noscript>
+    <p class="intro">Choose how strong the first ripples are and how they are spread over scales. The page then tries to recover your two numbers from the final pattern alone, by comparing it with hundreds of simulations.</p>
+    <div class="lab">
+      <div class="lableft">
+        <canvas id="obs" role="img" aria-label="The simulated universe for the chosen settings"></canvas>
+        <label for="amp">Ripple strength <output id="ampv">1.00</output></label>
+        <input id="amp" type="range" min="0.5" max="1.5" step="0.01" value="1">
+        <label for="tilt">Scale tilt <output id="tiltv">-1.00</output></label>
+        <input id="tilt" type="range" min="-2" max="0" step="0.01" value="-1">
+        <p class="hint">Left on the tilt slider favours large structures, right favours small ones.</p>
+      </div>
+      <div class="labright">
+        <canvas id="post" role="img" aria-label="Simulations in the plane of the two parameters, with the accepted ones marked" aria-describedby="verdict"></canvas>
+        <div class="controls"><button class="btn solid" id="run">Run 480 simulations</button><button class="btn" id="obsseed">Change the ripples</button></div>
+        <p id="verdict">Nothing has been simulated yet.</p>
+        <p class="sr" role="status" id="lab-status"></p>
+      </div>
+    </div>
+    <details><summary>How this works</summary>
+      <p>Every simulation is a two-dimensional particle-mesh run with 4,096 particles, its two parameters drawn from uniform priors over the slider ranges. Its power spectrum, in eight bins, is compressed to two numbers by a regression on the parameters. The 20% of simulations closest to your universe in those two numbers are kept, weighted by their distance, and a local linear regression adjustment corrects for the distance that remains (Beaumont et al. 2002). Red points are the resulting approximate posterior samples; the numbers quoted are their weighted mean and standard deviation. It is a toy: two dimensions, two parameters, no galaxies, and the only noise is cosmic variance, the randomness of the ripples themselves.</p>
+    </details>
+  </div>
+</section>

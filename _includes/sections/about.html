@@ -1,0 +1,18 @@
+{%- assign p = site.data.profile -%}
+<section class="text about" id="about" aria-labelledby="t1">
+  <div class="col" data-clear>
+    <h2 id="t1">About</h2>
+    {%- for a in p.about %}
+    {%- if a.todo %}
+    <p class="todo">To add: {{ a.todo | escape }}.</p>
+    {%- else %}
+    <p{% if forloop.first %} class="big"{% endif %}>{{ a.text | escape }}</p>
+    {%- endif %}
+    {%- endfor %}
+    {%- if p.photo.src %}
+    <img class="photo" src="{{ p.photo.src | relative_url }}" alt="{{ p.photo.alt | default: p.name | escape }}">
+    {%- elsif p.photo.todo %}
+    <p class="todo">To add: {{ p.photo.todo | escape }}.</p>
+    {%- endif %}
+  </div>
+</section>

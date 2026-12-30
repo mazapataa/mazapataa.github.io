@@ -1,0 +1,10 @@
+<section class="text" id="education" aria-labelledby="t7">
+  <div class="col" data-clear>
+    <h2 id="t7">Education</h2>
+    <ul class="rows">
+      {%- for e in site.data.education %}
+      <li><b>{{ e.degree | escape }}</b><span>{{ e.place | escape }}{% if e.todo %}<em class="todo">To add: {{ e.todo | escape }}.</em>{% endif %}</span></li>
+      {%- endfor %}
+    </ul>
+  </div>
+</section>
