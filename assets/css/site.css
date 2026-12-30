@@ -55,7 +55,7 @@ output, dd { font-variant-numeric: tabular-nums; }
   font: inherit; font-weight: 560; color: var(--ink); background: var(--glass); border: 1.5px solid var(--ink);
   border-radius: 2rem; padding: .7rem 1.3rem; min-height: 2.75rem; cursor: pointer; text-decoration: none;
   display: inline-flex; align-items: center; justify-content: center;
-  transition: transform 160ms var(--ease-out), background-color 160ms ease, color 160ms ease;
+  transition: transform 160ms var(--ease-out), background-color 160ms ease, border-color 160ms ease, color 160ms ease;
 }
 .btn.solid { background: var(--ink); color: var(--glass); }
 .btn.small { font-size: .9375rem; padding: .45rem 1rem; }
@@ -104,6 +104,7 @@ details p { max-width: 44rem; }
 #chain { width: 100%; aspect-ratio: 7 / 5.6; display: block; }
 #chain.drag { touch-action: none; cursor: crosshair; }   /* the drag stays on the canvas; the page scrolls everywhere else */
 .seg button.soon { border-style: dashed; color: var(--mark); cursor: default; }
+.seg button.soon:active { transform: none; }   /* unavailable: no press feedback that promises an action */
 .sr { position: absolute; width: 1px; height: 1px; overflow: hidden; clip-path: inset(50%); white-space: nowrap; }
 .side { display: grid; gap: 1.5rem; }
 .seg { display: flex; flex-wrap: wrap; gap: .4rem; }
@@ -140,6 +141,14 @@ dd { margin: 0; font-size: clamp(1.5rem, 2.4vw, 2.125rem); font-weight: 630; lin
   .rows li { grid-template-columns: minmax(0, 1fr); }
   #sdesc { min-height: 0; }
 }
-@media (prefers-reduced-motion: reduce) {
-  .btn, .seg button { transition: background-color 160ms ease, color 160ms ease; }
+@media (prefers-reduced-motion: reduce) {   /* no movement: the press answers with a tint instead of a scale */
+  .btn, .seg button { transition: background-color 160ms ease, border-color 160ms ease, color 160ms ease, opacity 160ms ease; }
+  .btn:active, .seg button:active { transform: none; opacity: .75; }
+  .seg button.soon:active { opacity: 1; }
 }
+/* Light and dark plate: one cross-fade of the whole page, so ground, text and particles arrive together. */
+::view-transition-old(root), ::view-transition-new(root) { animation-duration: 300ms; animation-timing-function: ease; }
+/* "Copy BibTeX" confirms in place: every label sits in one grid cell, so the widest one sets the width. */
+.bib { display: inline-grid; justify-items: start; }
+.bib > span { grid-area: 1 / 1; }
+.bib > .room { visibility: hidden; }

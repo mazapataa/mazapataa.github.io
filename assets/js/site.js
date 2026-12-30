@@ -33,12 +33,18 @@
 
   const dark = () => root.dataset.plate ? root.dataset.plate === 'positive' : matchMedia('(prefers-color-scheme: dark)').matches;
   const paint = () => { $('plate').textContent = dark() ? 'Light plate' : 'Dark plate'; if (Field.recolor) Field.recolor(); if (window.Lab) Lab.redraw(); if (window.SamplerDemo) SamplerDemo.redraw(); document.querySelector('meta[name=theme-color]').content = getComputedStyle(root).getPropertyValue('--glass').trim(); };
-  $('plate').onclick = () => { root.dataset.plate = dark() ? 'negative' : 'positive'; try { localStorage.setItem('plate', root.dataset.plate); } catch (e) {} paint(); };
+  const flip = () => { root.dataset.plate = dark() ? 'negative' : 'positive'; try { localStorage.setItem('plate', root.dataset.plate); } catch (e) {} paint(); };
+  // one snapshot cross-fade (300 ms, in CSS): ground, text and particles change at the same moment; instant where unsupported
+  $('plate').onclick = () => { if (document.startViewTransition && !document.hidden) document.startViewTransition(flip); else flip(); };
   matchMedia('(prefers-color-scheme: dark)').addEventListener('change', paint); paint();
 
   const BIB = JSON.parse(document.getElementById('bibtex').textContent);
-  document.querySelectorAll('[data-bib]').forEach(b => b.onclick = async () => {
-    let ok = true; try { await navigator.clipboard.writeText(BIB[b.dataset.bib]); } catch (e) { ok = false; }
-    b.textContent = ok ? 'Copied' : 'Copy failed'; setTimeout(() => { b.textContent = 'Copy BibTeX'; }, 1600);
+  document.querySelectorAll('[data-bib]').forEach(b => {
+    const now = b.querySelector('.now'); let back = 0;
+    b.onclick = async () => {
+      let ok = true; try { await navigator.clipboard.writeText(BIB[b.dataset.bib]); } catch (e) { ok = false; }
+      now.textContent = ok ? 'Copied' : 'Copy failed'; clearTimeout(back); back = setTimeout(() => { now.textContent = 'Copy BibTeX'; }, 1600);
+      $('bib-status').textContent = ok ? 'BibTeX copied.' : 'Copying failed: your browser blocked the clipboard.';
+    };
   });
 })();
