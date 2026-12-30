@@ -27,7 +27,7 @@
 {%- if page.field %}
 {%- assign place = p.city | split: ", " %}
 {%- assign same = p.links | where_exp: "l", "l.url" | map: "url" %}
-<script type="application/ld+json">{"@context":"https://schema.org","@type":"Person","name":{{ p.name | jsonify }},"url":{{ '/' | absolute_url | jsonify }},"email":{{ p.email | prepend: 'mailto:' | jsonify }},"jobTitle":{{ p.role | jsonify }},"affiliation":{"@type":"Organization","name":{{ p.institute | jsonify }},"address":{"@type":"PostalAddress","addressLocality":{{ place[0] | jsonify }},"addressRegion":{{ place[1] | jsonify }},"addressCountry":{{ place[2] | jsonify }}}},"sameAs":{{ same | jsonify }}}</script>
+<script type="application/ld+json">{"@context":"https://schema.org","@type":"Person","name":{{ p.name | jsonify }},"url":{{ '/' | absolute_url | jsonify }},"email":{{ p.email | prepend: 'mailto:' | jsonify }},"jobTitle":{{ p.role | jsonify }},{% if p.photo.src %}"image":{{ p.photo.src | absolute_url | jsonify }},{% endif %}"affiliation":{"@type":"Organization","name":{{ p.institute | jsonify }},"address":{"@type":"PostalAddress","addressLocality":{{ place[0] | jsonify }},"addressRegion":{{ place[1] | jsonify }},"addressCountry":{{ place[2] | jsonify }}}},"sameAs":{{ same | jsonify }}}</script>
 {%- endif %}
 <meta name="theme-color" content="{% if page.class == 'cv' %}#ffffff{% else %}#f3f4f1{% endif %}">
 <link rel="icon" href="{{ '/assets/img/favicon.svg' | relative_url }}" type="image/svg+xml">
