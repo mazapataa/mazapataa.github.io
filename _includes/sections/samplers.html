@@ -1,0 +1,22 @@
+<section class="text wide" id="samplers" aria-labelledby="t4">
+  <div data-clear class="panel">
+    <h2 id="t4">Same posterior, three samplers</h2>
+    <div class="race">
+      <canvas id="chain" role="img" aria-label="A sampler exploring a curved posterior"></canvas>
+      <div class="side">
+        <div class="seg" role="group" aria-label="Sampler">
+          <button data-s="metropolis" aria-pressed="false">Metropolis</button>
+          <button data-s="hmc" aria-pressed="true">Hamiltonian</button>
+          <button data-s="nested" aria-pressed="false">Nested</button>
+        </div>
+        <p id="sdesc"></p>
+        <dl>
+          <div><dt id="k1">Samples</dt><dd id="n1">0</dd></div>
+          <div><dt id="k2">Gradient calls</dt><dd id="n2">0</dd></div>
+          <div><dt id="k3">Accepted</dt><dd id="n3">0%</dd></div>
+        </dl>
+        <div class="controls"><button class="btn small" id="srun">Pause</button><button class="btn small" id="sreset">Start again</button></div>
+      </div>
+    </div>
+  </div>
+</section>

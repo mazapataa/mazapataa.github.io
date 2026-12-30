@@ -1,0 +1,17 @@
+<section class="text" id="news" aria-labelledby="t8">
+  <div class="col" data-clear>
+    <h2 id="t8">News</h2>
+    <ul class="rows">
+      {%- for n in site.data.news %}
+      <li><time datetime="{{ n.date }}">{{ n.date | append: "-01" | date: "%B %Y" }}</time><span>{{ n.text | escape }}</span></li>
+      {%- endfor %}
+      {%- for t in site.data.talks %}
+      {%- if t.todo %}
+      <li><b>Talks and schools</b><span><em class="todo">To add: {{ t.todo | escape }}.</em></span></li>
+      {%- else %}
+      <li><time datetime="{{ t.date }}">{{ t.date | append: "-01" | date: "%B %Y" }}</time><span>{{ t.title | escape }}{% if t.place %}, {{ t.place | escape }}{% endif %}</span></li>
+      {%- endif %}
+      {%- endfor %}
+    </ul>
+  </div>
+</section>

@@ -1,31 +1,41 @@
----
-layout: compress
----
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>{% if page.title %}{{ page.title }} · {% endif %}{{ site.title }}</title>
+{% seo title=false %}
+<meta name="theme-color" content="#f3f4f1">
+<link rel="icon" href="data:,">
+<link rel="stylesheet" href="{{ '/assets/css/font.css' | relative_url }}">
+<link rel="stylesheet" href="{{ '/assets/css/site.css' | relative_url }}">
+<script>try{const p=localStorage.getItem('plate');if(p)document.documentElement.dataset.plate=p}catch(e){}</script>
+</head>
+<body data-worker="{{ '/assets/js/worker.js' | relative_url }}">
+<a class="skip" href="{{ page.skip | default: '#content' }}">Skip to the text</a>
+{%- if page.field %}
+<canvas id="field" aria-hidden="true"></canvas>
+<canvas id="axes" aria-hidden="true"></canvas>
+{%- endif %}
+{% assign home = '/' | relative_url %}
+<header class="top">
+  <a class="name" href="{% if page.field %}#top{% else %}{{ home }}{% endif %}" data-clear>{{ site.data.profile.name }}</a>
+  <nav aria-label="Main" data-clear>
+    <a href="{% unless page.field %}{{ home }}{% endunless %}#research">Research</a>
+    <a href="{% unless page.field %}{{ home }}{% endunless %}#papers">Papers</a>
+    <a href="{% unless page.field %}{{ home }}{% endunless %}#code">Code</a>
+    <a href="{% unless page.field %}{{ home }}{% endunless %}#contact">Contact</a>
+  </nav>
+</header>
 
-{% include base_path %}
-
-<!doctype html>
-<html lang="{{ site.locale | slice: 0,2 }}" class="no-js">
-  <head>
-    {% include head.html %}
-    {% include head/custom.html %}
-  </head>
-
-  <body>
-
-    {% include browser-upgrade.html %}
-    {% include masthead.html %}
-
-    {{ content }}
-
-    <div class="page__footer">
-      <footer>
-        {% include footer/custom.html %}
-        {% include footer.html %}
-      </footer>
-    </div>
-
-    {% include scripts.html %}
-
-  </body>
+{{ content }}
+{%- if page.field %}
+<script src="{{ '/assets/js/nbody.js' | relative_url }}"></script>
+<script src="{{ '/assets/js/inference.js' | relative_url }}"></script>
+<script src="{{ '/assets/js/field.js' | relative_url }}"></script>
+<script src="{{ '/assets/js/lab.js' | relative_url }}"></script>
+<script src="{{ '/assets/js/samplers.js' | relative_url }}"></script>
+<script src="{{ '/assets/js/site.js' | relative_url }}"></script>
+{%- endif %}
+</body>
 </html>
