@@ -3,21 +3,29 @@
     <h2 id="t4">Same posterior, three samplers</h2>
     <noscript><p class="nojs">The demo runs in your browser and needs JavaScript.</p></noscript>
     <div class="race">
-      <canvas id="chain" role="img" aria-label="A sampler exploring a curved posterior"></canvas>
+      <canvas id="chain" role="img" aria-label="A sampler exploring a curved posterior" aria-describedby="sdesc scounts"></canvas>
       <div class="side">
         <div class="seg" role="group" aria-label="Sampler">
           <button data-s="metropolis" aria-pressed="false">Metropolis</button>
           <button data-s="hmc" aria-pressed="true">Hamiltonian</button>
           <button data-s="nested" aria-pressed="false">Nested</button>
+          <button class="soon" aria-disabled="true" aria-describedby="magia-note">MAGIA</button>
         </div>
+        <p class="hint" id="magia-note">MAGIA: coming when it is released.</p>
         <p id="sdesc"></p>
-        <dl>
+        <dl id="scounts">
           <div><dt id="k1">Samples</dt><dd id="n1">0</dd></div>
           <div><dt id="k2">Gradient calls</dt><dd id="n2">0</dd></div>
           <div><dt id="k3">Accepted</dt><dd id="n3">0%</dd></div>
+          <div><dt id="k4">Effective per 1,000 calls</dt><dd id="n4">…</dd></div>
         </dl>
-        <div class="controls"><button class="btn small" id="srun">Pause</button><button class="btn small" id="sreset">Start again</button></div>
+        <div class="controls"><button class="btn small" id="srun">Pause</button><button class="btn small" id="sreset">Start again</button><button class="btn small" id="srandom">Random start</button></div>
+        <p class="hint" id="scompare"></p>
+        <p class="sr" role="status" id="s-status"></p>
       </div>
     </div>
+    <details><summary>How the comparison is measured</summary>
+      <p>The target is a curved two-parameter Gaussian with a uniform prior on the plotted box; the two contours are its exact 68.3% and 95% regions. The comparison number is the effective sample size per 1,000 calls. The run on screen is too short to measure it honestly, so when a run starts your browser continues the same chain, with the same seed and starting point, to 100,000 samples for Metropolis and 20,000 for Hamiltonian. The first 10% is dropped as warm-up, and the integrated autocorrelation time τ of each parameter is estimated with Sokal's automatic window: the smallest window M with M ≥ 5τ, as in emcee. The effective sample size is the number of kept samples divided by τ, for the worse of the two parameters, and it is only shown when the chain is at least 50τ long. On this curved target Metropolis has a long τ, so its number still moves by a few units from one seed to the next. For nested sampling the number belongs to the run on screen: Kish's (Σw)²/Σw² over the dead points, each weighted by its likelihood times its shell of prior volume; the live points left at the end hold under 1% of the evidence and are not counted. The divisor is every call made, warm-up included: likelihood calls for Metropolis and nested sampling, gradient calls for Hamiltonian, where the likelihood at the end of each trajectory comes with the last gradient and is not counted again.</p>
+    </details>
   </div>
 </section>

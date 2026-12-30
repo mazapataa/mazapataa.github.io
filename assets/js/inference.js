@@ -75,8 +75,9 @@
   };
   const inside = (x, y) => x > BOX.x[0] && x < BOX.x[1] && y > BOX.y[0] && y < BOX.y[1];
 
-  function* metropolis(u, nrm, step = 0.62) {
-    let x = -2.6, y = 4.4, l = target.logL(x, y), calls = 1, tried = 0, ok = 0;
+  const START = [-2.6, 4.4];
+  function* metropolis(u, nrm, step = 0.62, start = START) {
+    let [x, y] = start, l = target.logL(x, y), calls = 1, tried = 0, ok = 0;
     for (;;) {
       const X = x + step * nrm(u), Y = y + step * nrm(u), L = inside(X, Y) ? target.logL(X, Y) : -Infinity;
       calls++; tried++;
@@ -85,8 +86,8 @@
       yield { point: [x, y], proposal: [X, Y], accept, sample: true, calls, rate: ok / tried };
     }
   }
-  function* hmc(u, nrm, eps = 0.17) {
-    let x = -2.6, y = 4.4, calls = 1, tried = 0, ok = 0;
+  function* hmc(u, nrm, eps = 0.17, start = START) {
+    let [x, y] = start, calls = 1, tried = 0, ok = 0;
     for (;;) {
       let px = nrm(u), py = nrm(u), X = x, Y = y;
       const H0 = -target.logL(x, y) + 0.5 * (px * px + py * py), L = 8 + Math.floor(u() * 14);
@@ -126,11 +127,30 @@
       step *= Math.exp((moved / 24 - 0.4) / 3); step = Math.min(step, 3);
       live[k] = q;
       const done = rest < 0.01 * Z;
-      yield { dead: [dead.x, dead.y], live, sample: true, calls, rate: ok / tried, logZ: Math.log(Z + rest), done };
+      yield { dead: [dead.x, dead.y], w: Math.exp(dead.l) * (X0 - X1), live, sample: true, calls, rate: ok / tried, logZ: Math.log(Z + rest), done };
       if (done) return;
     }
   }
 
-  root.Inference = { abc, target, metropolis, hmc, nested };
+  /* Effective sample size of one chain: n / tau, with the integrated autocorrelation time
+     tau = 1 + 2 sum_{k=1..M} rho_k and Sokal's automatic window, the smallest M with M >= c tau(M), c = 5
+     (as in emcee). rho_k is the normalised autocovariance of the mean-subtracted chain. */
+  function ess(chain, c = 5) {
+    const n = chain.length; if (n < 20) return { tau: NaN, ess: 0, ok: false };
+    let m = 0; for (let i = 0; i < n; i++) m += chain[i]; m /= n;
+    const d = new Float64Array(n); let v = 0; for (let i = 0; i < n; i++) { d[i] = chain[i] - m; v += d[i] * d[i]; }
+    if (!v) return { tau: NaN, ess: 0, ok: false };
+    let tau = 1;
+    for (let k = 1; k < n / 2; k++) {
+      let s = 0; for (let i = 0; i + k < n; i++) s += d[i] * d[i + k];
+      tau += 2 * s / v;
+      if (k >= c * tau) return { tau, ess: n / tau, ok: true };
+    }
+    return { tau, ess: n / tau, ok: false };   // window never closed: chain too short to trust
+  }
+  /* Kish's effective sample size of weighted samples: (sum w)^2 / sum w^2. */
+  function kish(w) { let a = 0, b = 0; for (const x of w) { a += x; b += x * x; } return b ? a * a / b : 0; }
+
+  root.Inference = { abc, target, metropolis, hmc, nested, ess, kish, START };
   if (typeof module !== 'undefined') module.exports = root.Inference;
 })(typeof self !== 'undefined' ? self : globalThis);

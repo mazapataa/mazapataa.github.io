@@ -13,13 +13,14 @@
         <p class="hint">Left on the tilt slider favours large structures, right favours small ones.</p>
       </div>
       <div class="labright">
-        <canvas id="post" role="img" aria-label="Simulations in the plane of the two parameters, with the accepted ones marked"></canvas>
+        <canvas id="post" role="img" aria-label="Simulations in the plane of the two parameters, with the accepted ones marked" aria-describedby="verdict"></canvas>
         <div class="controls"><button class="btn solid" id="run">Run 480 simulations</button><button class="btn" id="obsseed">Change the ripples</button></div>
-        <p id="verdict" aria-live="polite">Nothing has been simulated yet.</p>
+        <p id="verdict">Nothing has been simulated yet.</p>
+        <p class="sr" role="status" id="lab-status"></p>
       </div>
     </div>
     <details><summary>How this works</summary>
-      <p>Every simulation is a real two-dimensional particle-mesh run with 4,096 particles. Its power spectrum is compressed to two numbers by regression, the closest 20% of simulations are kept, and a linear adjustment corrects for the remaining distance. Red points are the resulting posterior samples. It is a toy: two dimensions, two parameters, no galaxies.</p>
+      <p>Every simulation is a two-dimensional particle-mesh run with 4,096 particles, its two parameters drawn from uniform priors over the slider ranges. Its power spectrum, in eight bins, is compressed to two numbers by a regression on the parameters. The 20% of simulations closest to your universe in those two numbers are kept, weighted by their distance, and a local linear regression adjustment corrects for the distance that remains (Beaumont et al. 2002). Red points are the resulting approximate posterior samples; the numbers quoted are their weighted mean and standard deviation. It is a toy: two dimensions, two parameters, no galaxies, and the only noise is cosmic variance, the randomness of the ripples themselves.</p>
     </details>
   </div>
 </section>

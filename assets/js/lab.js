@@ -4,7 +4,11 @@
   if (!window.Worker) return;                // no workers: site.js hides this section
   const $ = id => document.getElementById(id), COUNT = 480, PRIOR = { amp: [0.5, 1.5], tilt: [-2, 0] };
   const css = v => getComputedStyle(document.documentElement).getPropertyValue(v).trim();
-  const bank = []; let obs = null, seed = 7, job = 0, running = false, busy = false, again = false, result = null;
+  const bank = []; let obs = null, seed = 7, job = 0, running = false, busy = false, again = false, result = null, touched = false;
+  /* the verdict is the canvas's text equivalent; the status line announces it once things settle */
+  let timer = 0;
+  const say = t => { if ($('verdict').textContent !== t) $('verdict').textContent = t; };
+  const announce = (t, delay = 700) => { clearTimeout(timer); timer = setTimeout(() => { const s = $('lab-status'); s.textContent = ''; requestAnimationFrame(() => { s.textContent = t; }); }, delay); };
   const eye = new Worker(document.body.dataset.worker);
   eye.onmessage = ({ data }) => { busy = false; if (data.job === job) { obs = data; infer(); } if (again) { again = false; observe(); } };
   const theta = () => [+$('amp').value, +$('tilt').value];
@@ -46,14 +50,20 @@
     if (obs && bank.length >= 120) result = Inference.abc(bank, obs.s, 0.2);
     if (bank.length >= COUNT && result) {
       const [a, t] = theta(), m = result.mean, s = result.std, off = Math.max(Math.abs(a - m[0]) / s[0], Math.abs(t - m[1]) / s[1]);
-      $('verdict').textContent = `From the pattern alone: strength ${m[0].toFixed(2)} ± ${s[0].toFixed(2)}, tilt ${m[1].toFixed(2)} ± ${s[1].toFixed(2)}. ` +
-        (off < 1 ? 'Both of your numbers are within one sigma.' : off < 2 ? 'Your numbers are within two sigma, as chance allows.' : 'This one is more than two sigma off. It happens: try other ripples.') +
-        ' Move the sliders: the same simulations answer for any universe.';
+      say(`From the pattern alone (posterior mean ± standard deviation): strength ${m[0].toFixed(2)} ± ${s[0].toFixed(2)}, tilt ${m[1].toFixed(2)} ± ${s[1].toFixed(2)}. ` +
+        (off < 1 ? 'Both of your numbers are within one sigma.' : off < 2 ? 'Your numbers are within two sigma, as chance allows.' : 'One of them is more than two sigma off. It happens: try other ripples.') +
+        ' Move the sliders: the same simulations answer for any universe.');
+      announce($('verdict').textContent);
+    } else if (!bank.length && touched) {
+      const [a, t] = theta();
+      say(`Your universe now has strength ${a.toFixed(2)} and tilt ${t.toFixed(2)}. Press “Run 480 simulations” to see whether the final pattern alone gives these numbers back.`);
+      announce($('verdict').textContent);
     }
     draw();
   }
   $('run').onclick = () => {
     if (running) return; running = true; bank.length = 0; result = null; $('run').disabled = true;
+    say('Each grey point is one simulated universe, its two numbers drawn from the uniform priors.'); announce('Running 480 simulations.', 0);
     const n = Math.max(1, Math.min(4, (navigator.hardwareConcurrency || 2) - 1)); let queued = false;
     for (let i = 0; i < n; i++) {
       const w = new Worker(document.body.dataset.worker), count = COUNT / n;
@@ -65,15 +75,14 @@
           queued = false; const done = bank.length >= COUNT;
           if (!done) $('run').textContent = `${bank.length} of ${COUNT}`;
           infer();
-          if (done) { running = false; $('run').disabled = false; $('run').textContent = 'Run 480 new simulations'; }
-          else $('verdict').textContent = 'Each grey point is one simulated universe.';
+          if (done) { running = false; $('run').disabled = false; $('run').textContent = 'Run 480 new simulations'; if (document.activeElement === document.body) $('run').focus({ preventScroll: true }); }   // the disabled button dropped keyboard focus
         });
       };
       w.postMessage({ type: 'bank', seed: (Math.random() * 4e9) >>> 0, count, prior: PRIOR });
     }
   };
-  $('obsseed').onclick = () => { seed = (Math.random() * 4e9) >>> 0; observe(); };
-  $('amp').oninput = $('tilt').oninput = observe;
+  $('obsseed').onclick = () => { seed = (Math.random() * 4e9) >>> 0; touched = true; observe(); };
+  $('amp').oninput = $('tilt').oninput = () => { touched = true; observe(); };
   const ro = new ResizeObserver(draw); ro.observe($('post'));
   window.Lab = { redraw: draw }; observe();
 })();
