@@ -1,0 +1,7 @@
+- degree: "PhD, in progress"
+  place: "Instituto de Ciencias Físicas, UNAM. Cuernavaca, Morelos."
+  todo: "Programme name, start year, thesis topic"
+- degree: "Master's degree"
+  todo: "Degree, university, years, thesis title"
+- degree: "Bachelor's degree"
+  todo: "Degree, university, years"

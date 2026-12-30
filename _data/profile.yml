@@ -1,0 +1,30 @@
+# Facts about me. Any item with `todo:` is shown on the page in the dashed red style until filled in.
+name: "Miguel A. Zapata"
+headline: "I simulate universes to learn what ours is made of."
+role: "PhD student in cosmology"
+institute: "Instituto de Ciencias Físicas, UNAM"
+city: "Cuernavaca, Morelos, Mexico"
+intro: "I am Miguel, a PhD student in cosmology at the Instituto de Ciencias Físicas, UNAM, in Cuernavaca, Mexico."
+email: "miguel_zapata@icf.unam.mx"
+advisor: "Prof. Dr. J. Alberto Vazquez"
+photo:
+  todo: "A photo of me, at least 1000 px wide"
+
+links:
+  - name: GitHub
+    url: "https://github.com/mazapataa"
+  - name: Google Scholar
+    url: "https://scholar.google.com/citations?user=PS_CX0AAAAAJ"
+  - name: ORCID
+    todo: "ORCID iD"
+  - name: CV
+    todo: "CV as PDF"
+
+# First paragraph is shown large.
+about:
+  - text: "I work on dark energy, and on the statistics needed to say anything reliable about it."
+  - text: "My papers so far reconstruct dark energy from data and weigh competing models by their Bayesian evidence, using galaxy, supernova and cosmic microwave background measurements."
+  - text: "My main interests now are N-body simulations, simulation-based inference and advanced sampling methods: how to get honest posteriors when the likelihood is expensive, or when nobody can write it down."
+  - text: "I am a co-author of the Booster Sampler code, with MAGIA integrated into it."
+  - todo: "One line on what MAGIA is"
+  - text: "I work under the supervision of Prof. Dr. J. Alberto Vazquez."

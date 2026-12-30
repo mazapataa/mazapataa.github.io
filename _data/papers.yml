@@ -1,0 +1,51 @@
+# Checked against the arXiv API on 2026-12-29: title, author order, journal reference, DOI.
+# Summaries say no more than the arXiv abstract.
+- title: "Early against Late: A contrast on dark energy in the light of DESI DR2"
+  authors: ["Miguel A. Zapata", "Karim Carrion", "Gabriela Garcia-Arroyo"]
+  summary: "Does the data prefer dark energy that acted early, or one that changes late? Judged by Bayesian evidence against ΛCDM, early dark energy is very strongly rejected once the microwave background is included. The late-time model is only mildly disfavoured."
+  journal: null          # preprint, no journal reference on arXiv yet
+  year: 2026
+  submitted: 2026-09-04  # first arXiv version
+  doi: null
+  arxiv: "2609.05410"
+  bibtex: |
+    @article{Zapata:2026early,
+      author = {Zapata, Miguel A. and Carrion, Karim and Garcia-Arroyo, Gabriela},
+      title = {{Early against Late: A contrast on dark energy in the light of DESI DR2}},
+      eprint = {2609.05410}, archivePrefix = {arXiv}, primaryClass = {astro-ph.CO},
+      year = {2026}
+    }
+
+- title: "Background-level reconstruction of scalar-field potentials from dark-energy histories and comparison with analytic potential families"
+  authors: ["Shahnawaz A. Adil", "Miguel A. Zapata", "Özgür Akarsu", "J. Alberto Vazquez"]
+  summary: "A method that turns a dark-energy density history into the scalar field and potential that could produce it at the background level, then ranks analytic potential families by their Bayesian evidence."
+  journal: "Phys. Dark Univ. 53 (2026) 102387"
+  year: 2026
+  submitted: 2026-03-16
+  doi: "10.1016/j.dark.2026.102387"
+  arxiv: "2603.14693"
+  bibtex: |
+    @article{Adil:2026potentials,
+      author = {Adil, Shahnawaz A. and Zapata, Miguel A. and Akarsu, {\"O}zg{\"u}r and Vazquez, J. Alberto},
+      title = {{Background-level reconstruction of scalar-field potentials from dark-energy histories and comparison with analytic potential families}},
+      journal = {Phys. Dark Univ.}, volume = {53}, pages = {102387}, year = {2026},
+      doi = {10.1016/j.dark.2026.102387},
+      eprint = {2603.14693}, archivePrefix = {arXiv}, primaryClass = {astro-ph.CO}
+    }
+
+- title: "How Holographic is the Dark Energy? A Spline Nodal reconstruction approach"
+  authors: ["Miguel A. Zapata", "Gabriela Garcia-Arroyo", "Shahnawaz A. Adil", "J. Alberto Vazquez"]
+  summary: "The data give strong evidence against standard holographic dark energy. Letting the data shape its free function, reconstructed with three spline nodes, gives a better fit than ΛCDM."
+  journal: "JCAP 05 (2026) 058"
+  year: 2026
+  submitted: 2025-07-29
+  doi: "10.1088/1475-7516/2026/05/058"
+  arxiv: "2507.22292"
+  bibtex: |
+    @article{Zapata:2026holographic,
+      author = {Zapata, Miguel A. and Garcia-Arroyo, Gabriela and Adil, Shahnawaz A. and Vazquez, J. Alberto},
+      title = {{How Holographic is the Dark Energy? A Spline Nodal reconstruction approach}},
+      journal = {JCAP}, volume = {05}, pages = {058}, year = {2026},
+      doi = {10.1088/1475-7516/2026/05/058},
+      eprint = {2507.22292}, archivePrefix = {arXiv}, primaryClass = {astro-ph.CO}
+    }
