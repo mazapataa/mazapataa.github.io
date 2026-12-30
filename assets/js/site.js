@@ -12,18 +12,19 @@
   }
   let shown = 0;
   Field.onclock = dt => {
-    const r = story.getBoundingClientRect(), steps = story.children.length, h = r.height / steps, s = (innerHeight / 2 - r.top) / h;
+    const r = story.getBoundingClientRect(), steps = story.children.length, h = r.height / steps, s = (root.clientHeight / 2 - r.top) / h;   // clientHeight ignores a phone's address bar
     const auto = clock(dt);
     if (s > -0.1 && s < steps + 0.6) {
       Field.time = s > steps ? 1 : still.matches ? (s < 1 ? 0.1 : 1) : clamp((s - 0.35) / 1.45);
       Field.posterior = still.matches ? +(s > 2.1 && s < steps) : smooth((s - 2.1) / 0.55) * (1 - smooth((s - steps - 0.05) / 0.45));
-      Field.marginals = smooth((s - 3.05) / 0.3) * (1 - smooth((s - steps + 0.15) / 0.25));
+      Field.marginals = still.matches ? +(s > 3.05 && s < steps - 0.15) : smooth((s - 3.05) / 0.3) * (1 - smooth((s - steps + 0.15) / 0.25));
       leg = 1; spent = 0;                    // leave the story at the present day
     } else { Field.time = auto; Field.posterior = 0; Field.marginals = 0; }
     if (Field.a && (shown += dt) > 0.1) { shown = 0; $('z').value = Math.max(0, 1 / Field.a - 1).toFixed(1); }
   };
   if (Field.failed) document.querySelector('.plate').hidden = true;
-  else $('count').textContent = Field.count.toLocaleString('en');
+  else { Field.oncount = n => { $('count').textContent = n.toLocaleString('en'); }; Field.oncount(Field.count); }
+  if (!window.Worker) $('lab').hidden = true;  // the inference demo simulates in workers
 
   $('pause').hidden = still.matches; still.addEventListener('change', () => { $('pause').hidden = still.matches; });
   $('pause').onclick = e => { Field.paused = !Field.paused; e.target.textContent = Field.paused ? 'Play' : 'Pause'; e.target.setAttribute('aria-pressed', Field.paused); };
@@ -31,7 +32,7 @@
   Field.onseed = () => { if (scrollY < innerHeight) { leg = 0; spent = 1.2; } };
 
   const dark = () => root.dataset.plate ? root.dataset.plate === 'positive' : matchMedia('(prefers-color-scheme: dark)').matches;
-  const paint = () => { $('plate').textContent = dark() ? 'Light plate' : 'Dark plate'; if (Field.recolor) Field.recolor(); Lab.redraw(); SamplerDemo.redraw(); document.querySelector('meta[name=theme-color]').content = getComputedStyle(root).getPropertyValue('--glass').trim(); };
+  const paint = () => { $('plate').textContent = dark() ? 'Light plate' : 'Dark plate'; if (Field.recolor) Field.recolor(); if (window.Lab) Lab.redraw(); if (window.SamplerDemo) SamplerDemo.redraw(); document.querySelector('meta[name=theme-color]').content = getComputedStyle(root).getPropertyValue('--glass').trim(); };
   $('plate').onclick = () => { root.dataset.plate = dark() ? 'negative' : 'positive'; try { localStorage.setItem('plate', root.dataset.plate); } catch (e) {} paint(); };
   matchMedia('(prefers-color-scheme: dark)').addEventListener('change', paint); paint();
 

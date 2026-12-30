@@ -23,7 +23,18 @@ body {
   margin: 0; color: var(--ink); overflow-x: clip;
   font: 400 1.0625rem/1.6 "Public Sans", system-ui, sans-serif;
 }
-canvas#field, canvas#axes { position: fixed; inset: 0; width: 100%; height: 100%; z-index: -1; pointer-events: none; }
+canvas#field, canvas#axes { position: fixed; top: 0; left: 0; width: 100%; height: 100vh; height: 100lvh; z-index: -1; pointer-events: none; }
+/* Without WebGL, workers or JavaScript: the present-day plate as a still, and clear ground under the text. */
+.still { display: none; position: fixed; top: 0; left: 0; width: 100%; height: 100vh; height: 100lvh; z-index: -2; pointer-events: none;
+  background: url(../img/plate-negative.webp) center / cover no-repeat; }
+:root[data-plate=positive] .still { background-image: url(../img/plate-positive.webp); }
+@media (prefers-color-scheme: dark) { :root:not([data-plate=negative]) .still { background-image: url(../img/plate-positive.webp); } }
+:root:not(.js) .still, .no-field .still { display: block; }
+:root:not(.js) [data-clear], .no-field [data-clear] { position: relative; }
+:root:not(.js) [data-clear]::before, .no-field [data-clear]::before {   /* under every text, whatever the layout */
+  content: ""; position: absolute; inset: 0; z-index: -1; pointer-events: none; background: var(--glass); box-shadow: 0 0 2.5rem 1.6rem var(--glass); }
+:root:not(.js) .plate, :root:not(.js) .lab, :root:not(.js) .race, :root:not(.js) #lab details, :root:not(.js) [data-bib] { display: none; }
+.nojs { margin-top: 1.2rem; color: var(--soft); }
 .skip { position: absolute; left: -99rem; }
 .skip:focus { left: 1rem; top: 1rem; z-index: 5; background: var(--ink); color: var(--glass); padding: .6rem 1rem; }
 h1, h2, h3 { font-weight: 630; line-height: 1.08; margin: 0; text-wrap: balance; }

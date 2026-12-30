@@ -1,6 +1,7 @@
 /* Infer a universe: likelihood-free inference with simulations made in the visitor's browser. */
 (function () {
   'use strict';
+  if (!window.Worker) return;                // no workers: site.js hides this section
   const $ = id => document.getElementById(id), COUNT = 480, PRIOR = { amp: [0.5, 1.5], tilt: [-2, 0] };
   const css = v => getComputedStyle(document.documentElement).getPropertyValue(v).trim();
   const bank = []; let obs = null, seed = 7, job = 0, running = false, busy = false, again = false, result = null;

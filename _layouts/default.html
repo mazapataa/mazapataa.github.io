@@ -9,11 +9,12 @@
 <link rel="icon" href="data:,">
 <link rel="stylesheet" href="{{ '/assets/css/font.css' | relative_url }}">
 <link rel="stylesheet" href="{{ '/assets/css/site.css' | relative_url }}">
-<script>try{const p=localStorage.getItem('plate');if(p)document.documentElement.dataset.plate=p}catch(e){}</script>
+<script>document.documentElement.classList.add('js');try{const p=localStorage.getItem('plate');if(p)document.documentElement.dataset.plate=p}catch(e){}</script>
 </head>
 <body data-worker="{{ '/assets/js/worker.js' | relative_url }}">
 <a class="skip" href="{{ page.skip | default: '#content' }}">Skip to the text</a>
 {%- if page.field %}
+<div class="still" aria-hidden="true"></div>
 <canvas id="field" aria-hidden="true"></canvas>
 <canvas id="axes" aria-hidden="true"></canvas>
 {%- endif %}
