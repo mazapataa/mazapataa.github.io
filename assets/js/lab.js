@@ -35,7 +35,7 @@
     g.strokeRect(L, T, w - L - R, h - B - T);
     g.textAlign = 'center'; for (const v of [0.5, 0.75, 1, 1.25, 1.5]) g.fillText(v, Math.min(X(v), w - R - 9), h - B + 18);
     g.fillText('Ripple strength', (L + w - R) / 2, h - 6);
-    g.textAlign = 'right'; for (const v of [-2, -1.5, -1, -0.5, 0]) g.fillText(v, L - 7, Math.max(Y(v) + 5, 16));
+    g.textAlign = 'right'; for (const v of [-2, -1.5, -1, -0.5, 0]) g.fillText(v, L - 7, Math.min(Math.max(Y(v) + 5, 16), h - B - 3));   // -2 stays clear of the x labels
     g.save(); g.translate(14, (T + h - B) / 2); g.rotate(-Math.PI / 2); g.textAlign = 'center'; g.fillText('Scale tilt', 0, 0); g.restore();
     g.save(); g.beginPath(); g.rect(L, T, w - L - R, h - B - T); g.clip();
     g.fillStyle = ink; g.globalAlpha = 0.3; for (const b of bank) { g.beginPath(); g.arc(X(b.theta[0]), Y(b.theta[1]), 2.2, 0, 7); g.fill(); }
