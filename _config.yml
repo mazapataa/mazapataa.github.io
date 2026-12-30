@@ -12,8 +12,8 @@ title                    : "Miguel Zapata / Cosmology"
 title_separator          : "-"
 name                     : &name "Miguel Zapata"
 description              : &description "PhD student - ICF UNAM"
-url                      : https://academicpages.github.io # the base hostname & protocol for your site e.g. "https://[your GitHub username].github.io"
-baseurl                  : "" # the subpath of your site, e.g. "/blog"
+url                      : "https://mazapataa.github.io" # choice (a), 2026-12-29: repo to be renamed to mazapataa.github.io
+baseurl                  : "" # served at the root of the user site
 repository               : "academicpages/academicpages.github.io"
 
 # Site Author - The following control what appear as part of the author content on the side bar.
