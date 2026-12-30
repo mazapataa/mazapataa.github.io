@@ -7,7 +7,14 @@ city: "Cuernavaca, Morelos, Mexico"
 intro: "I am Miguel, a PhD student in cosmology at the Instituto de Ciencias Físicas, UNAM, in Cuernavaca, Mexico."
 email: "miguel_zapata@icf.unam.mx"
 advisor: "Prof. Dr. J. Alberto Vazquez"
-# photo: hidden on 2026-12-29 at Miguel's request. To show one: photo: {src: "/assets/img/me.jpg", alt: "..."}
+# Supplied by Miguel on 2026-12-29 (images/Gemini_Generated_Image_285d4f99ef38ce25.jpeg, confirmed as him).
+# Cropped to 4:5 and converted to greyscale only; nothing else changed.
+photo:
+  src: "/assets/img/me-720.webp"
+  small: "/assets/img/me-480.webp"
+  width: 720
+  height: 900
+  alt: "Portrait of Miguel A. Zapata"
 
 links:
   - name: GitHub

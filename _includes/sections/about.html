@@ -9,10 +9,13 @@
     <p{% if forloop.first %} class="big"{% endif %}>{{ a.text | escape }}</p>
     {%- endif %}
     {%- endfor %}
-    {%- if p.photo.src %}
-    <img class="photo" src="{{ p.photo.src | relative_url }}" alt="{{ p.photo.alt | default: p.name | escape }}">
-    {%- elsif p.photo.todo %}
+    {%- if p.photo.todo %}
     <p class="todo">To add: {{ p.photo.todo | escape }}.</p>
     {%- endif %}
   </div>
+  {%- if p.photo.src %}
+  <figure class="photo" data-clear>
+    <img src="{{ p.photo.src | relative_url }}"{% if p.photo.small %} srcset="{{ p.photo.small | relative_url }} 480w, {{ p.photo.src | relative_url }} {{ p.photo.width }}w" sizes="(min-width: 1024px) 20rem, (min-width: 761px) 18rem, 70vw"{% endif %} width="{{ p.photo.width }}" height="{{ p.photo.height }}" alt="{{ p.photo.alt | default: p.name | escape }}" loading="lazy" decoding="async">
+  </figure>
+  {%- endif %}
 </section>
