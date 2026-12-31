@@ -167,7 +167,7 @@
   Field.recolor = function () {
     const probe = document.createElement('i'); document.body.append(probe);
     const get = v => { probe.style.color = `var(${v})`; return getComputedStyle(probe).color.match(/[\d.]+/g).slice(0, 3).map(n => n / 255); };
-    colors = { ink: get('--ink'), mark: get('--mark') }; probe.remove();
+    colors = { ink: get('--grain'), mark: get('--grain-mark'), axes: get('--ink') }; probe.remove();
   };
 
   /* ---- pointer as a gravitational lens, on a spring ---- */
@@ -190,7 +190,7 @@
     const mx = N / 2 * 0.4 * 6 / NB, my = Math.max(...cy);
     const px = x => pc[0] + x * ps[0], py = y => pc[1] + y * ps[1], h = Math.abs(ps[1]) * 1.5;
     ctx.globalAlpha = o; ctx.lineWidth = 2; ctx.lineJoin = 'round';
-    ctx.strokeStyle = `rgb(${colors.ink.map(c => c * 255)})`;
+    ctx.strokeStyle = `rgb(${colors.axes.map(c => c * 255)})`;
     ctx.beginPath();
     for (let i = 0; i < NB; i++) { hx[i] += (cx[i] / mx - hx[i]) * g; const x = px(X[0] + (i + 0.5) / NB * (X[1] - X[0])), y = py(-2.1) + h * (1 - hx[i]) ; i ? ctx.lineTo(x, y) : ctx.moveTo(x, y); }
     ctx.stroke(); ctx.beginPath();

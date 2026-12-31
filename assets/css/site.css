@@ -1,63 +1,65 @@
 /* Named after photographic plates: a negative shows matter as dark grains on clear glass,
    a positive shows it as light on black. The two themes are the same picture, inverted.
-   The accents are emission lines, each tied to one kind of content:
-   H-alpha red (656 nm) for links and live marks, H-beta blue (486 nm) for research topics,
-   O III green (501 nm) for code and sodium D amber (589 nm) for papers.
-   Each is set for at least 4.5:1 against its ground. */
+   Light plate: crimson grains and highlights on off-white, with charcoal for type and controls.
+   Dark plate: white grains, with a fluorescent palette led by green. */
 :root {
   color-scheme: light;
-  --glass: #f3f4f1; --ink: #15171a; --soft: #555a60; --line: #c9ccc8; --mark: #c4122f; --on-mark: #fff;
-  --hb: #1f5fae; --o3: #00775f; --na: #975700;
-  --frost: rgb(243 244 241 / .58); --frost-dense: rgb(243 244 241 / .86); --frost-edge: rgb(21 23 26 / .1);
-  /* Colour roles. The light plate maps them onto the four lines; the dark plate replaces them below. */
-  --nav-r: var(--hb); --nav-p: var(--na); --nav-c: var(--o3); --nav-k: var(--mark); --nav-text: var(--ink);
-  --hl-lead: var(--hb); --hl: var(--hb); --hl-code: var(--o3); --story: var(--hb);
-  --title: var(--ink); --paper-hue: var(--na); --venue: var(--na);
-  --code-a: var(--o3); --code-b: var(--o3); --scholar: var(--ink);
-  --btn-line: var(--ink); --glow: none; --solid-bg: var(--ink); --solid-fg: var(--glass);
-  --smooth: auto; --smooth-moz: auto;
+  --glass: #f8f9fa; --ink: #111316; --soft: #50555c; --line: #c9ccc8; --mark: #c8102e; --on-mark: #fff;
+  --grain: #a50d22; --grain-mark: #20242b;   /* the field's particles, and the sampler's particles in the story */
+  --frost: rgb(248 249 250 / .48); --frost-card: rgb(248 249 250 / .64); --frost-dense: rgb(248 249 250 / .88); --frost-edge: rgb(17 19 22 / .1);
+  /* Colour roles: crimson for what matters, charcoal for structure. The dark plate replaces them below. */
+  --charcoal: #2e3238;
+  --nav-r: #c8102e; --nav-p: var(--charcoal); --nav-c: var(--charcoal); --nav-k: var(--charcoal); --nav-cv: var(--charcoal); --nav-text: initial;
+  --hl-lead: #d00028; --hl: #b30026; --hl-code: #b30026; --story: #b80c26;
+  --title: #b80c26; --paper-hue: #b80c26; --venue: var(--charcoal);
+  --code-a: #c8102e; --code-b: #c8102e; --scholar: #c8102e;
+  --btn-line: #20242b; --glow: none; --solid-bg: #20242b; --solid-fg: #fff;
+  --todo-bg: #20242b; --todo-fg: #ff6b81; --todo-line: #e0213f;
+  --smooth: antialiased; --smooth-moz: grayscale;
   --ease-out: cubic-bezier(0.23, 1, 0.32, 1);
   --gutter: clamp(1.125rem, 4vw, 4rem);
-  --blur: 18px; --pad: clamp(1.25rem, 3vw, 2.25rem);
+  --blur: 10px; --pad: clamp(1.25rem, 3vw, 2.25rem);
   --edge: min(var(--pad), var(--gutter) - .5rem);   /* how far a pane reaches into the page margin */
 }
 :root[data-plate=positive] {
   color-scheme: dark;
-  --glass: #0c0d0f; --ink: #eceeea; --soft: #a3a8ab; --line: #34383b; --mark: #4ade80; --on-mark: #04130a;
-  --hb: #74b3ff; --o3: #43d1ad; --na: #f2b648;
-  --frost: rgb(12 13 15 / .5); --frost-dense: rgb(12 13 15 / .84); --frost-edge: rgb(236 238 234 / .12);
+  --glass: #0c0d0f; --ink: #eceeea; --soft: #b0b5b8; --line: #34383b; --mark: #4ade80; --on-mark: #04130a;
+  --grain: #eceeea; --grain-mark: #4ade80;
+  --frost: rgb(12 13 15 / .42); --frost-card: rgb(12 13 15 / .6); --frost-dense: rgb(12 13 15 / .84); --frost-edge: rgb(236 238 234 / .12);
 }
 :root[data-plate=positive]:not(.cv) {
   /* Dark plate only: a fluorescent palette led by green, with cyan, pink, lime and violet beside it. */
   --green: #4ade80; --cyan: #00e5ff; --soft-cyan: #67e8f9; --pink: #ff7ac6; --lime: #a3e635; --lime-yellow: #d9f99d; --violet: #c4a1ff;
-  --nav-r: var(--green); --nav-p: var(--cyan); --nav-c: var(--pink); --nav-k: var(--violet); --nav-text: initial;
+  --nav-r: var(--green); --nav-p: var(--cyan); --nav-c: var(--pink); --nav-k: var(--violet); --nav-cv: var(--green); --nav-text: initial;
   --hl-lead: var(--cyan); --hl: var(--green); --hl-code: var(--green); --story: var(--green);
   --title: var(--green); --paper-hue: var(--soft-cyan); --venue: var(--lime);
   --code-a: var(--green); --code-b: var(--cyan); --scholar: var(--lime-yellow);
   --btn-line: var(--green); --glow: 0 0 .9rem -.15rem rgb(74 222 128 / .45); --solid-bg: var(--green); --solid-fg: #04130a;
+  --todo-bg: transparent; --todo-fg: var(--mark); --todo-line: currentColor;
   --smooth: antialiased; --smooth-moz: grayscale;
 }
 @media (prefers-color-scheme: dark) {
   :root:not([data-plate=negative]) {
     color-scheme: dark;
-    --glass: #0c0d0f; --ink: #eceeea; --soft: #a3a8ab; --line: #34383b; --mark: #4ade80; --on-mark: #04130a;
-    --hb: #74b3ff; --o3: #43d1ad; --na: #f2b648;
-    --frost: rgb(12 13 15 / .5); --frost-dense: rgb(12 13 15 / .84); --frost-edge: rgb(236 238 234 / .12);
+    --glass: #0c0d0f; --ink: #eceeea; --soft: #b0b5b8; --line: #34383b; --mark: #4ade80; --on-mark: #04130a;
+    --grain: #eceeea; --grain-mark: #4ade80;
+    --frost: rgb(12 13 15 / .42); --frost-card: rgb(12 13 15 / .6); --frost-dense: rgb(12 13 15 / .84); --frost-edge: rgb(236 238 234 / .12);
   }
   :root:not([data-plate=negative]):not(.cv) {
     /* Dark plate only: a fluorescent palette led by green, with cyan, pink, lime and violet beside it. */
     --green: #4ade80; --cyan: #00e5ff; --soft-cyan: #67e8f9; --pink: #ff7ac6; --lime: #a3e635; --lime-yellow: #d9f99d; --violet: #c4a1ff;
-    --nav-r: var(--green); --nav-p: var(--cyan); --nav-c: var(--pink); --nav-k: var(--violet); --nav-text: initial;
+    --nav-r: var(--green); --nav-p: var(--cyan); --nav-c: var(--pink); --nav-k: var(--violet); --nav-cv: var(--green); --nav-text: initial;
     --hl-lead: var(--cyan); --hl: var(--green); --hl-code: var(--green); --story: var(--green);
     --title: var(--green); --paper-hue: var(--soft-cyan); --venue: var(--lime);
     --code-a: var(--green); --code-b: var(--cyan); --scholar: var(--lime-yellow);
     --btn-line: var(--green); --glow: 0 0 .9rem -.15rem rgb(74 222 128 / .45); --solid-bg: var(--green); --solid-fg: #04130a;
+    --todo-bg: transparent; --todo-fg: var(--mark); --todo-line: currentColor;
     --smooth: antialiased; --smooth-moz: grayscale;
   }
 }
 /* The CV: black on white in either plate. Same specificity as the plate rules above, so it comes after them. */
 :root.cv { color-scheme: light; --glass: #fff; --ink: #000; --soft: #3d4146; --line: #c9ccc8; --mark: #c4122f; --on-mark: #fff;
-  --hb: #1f5fae; --o3: #00775f; --na: #975700; --frost: #fff; --frost-dense: #fff; --frost-edge: transparent; }
+  --todo-bg: transparent; --todo-fg: var(--mark); --todo-line: currentColor; --frost: #fff; --frost-card: #fff; --frost-dense: #fff; --frost-edge: transparent; }
 [hidden] { display: none !important; }
 * { box-sizing: border-box; min-width: 0; }
 html { background: var(--glass); scroll-padding-top: 2rem; -webkit-text-size-adjust: 100%; }
@@ -82,6 +84,7 @@ canvas#field, canvas#axes { position: fixed; top: 0; left: 0; width: 100%; heigh
 /* The blur and the rounded corners start only once the field is known to be drawn by graphics hardware (field.js),
    or over the still. Drawn in software, a rounded pane over the moving field costs seconds of main-thread work on load. */
 .blur .glass, :root:not(.js) .glass, .no-field .glass { border-radius: 1.25rem; }
+.card.glass, .panel.glass { --frost: var(--frost-card); }   /* the story and the demos float over the densest part of the field */
 .blur .top.glass, :root:not(.js) .top.glass, .no-field .top.glass { border-radius: 1rem; }
 @supports (backdrop-filter: blur(1px)) or (-webkit-backdrop-filter: blur(1px)) {
   .blur .glass, :root:not(.js) .glass, .no-field .glass {
@@ -110,10 +113,10 @@ output, dd { font-variant-numeric: tabular-nums; }
   text-decoration: underline; text-decoration-color: var(--hue, var(--mark)); text-decoration-thickness: .12em; text-underline-offset: .4em; }
 .top a[aria-current] { font-weight: 680; }
 /* Each section and its menu link share one accent; links elsewhere keep the red. */
-#about, .story { --hue: var(--hb); }
+#about, .story { --hue: var(--hl); }
 #papers { --hue: var(--paper-hue); }
-#code { --hue: var(--o3); }
-.to-research { --hue: var(--nav-r); } .to-papers { --hue: var(--nav-p); } .to-code { --hue: var(--nav-c); } .to-contact { --hue: var(--nav-k); }
+#code { --hue: var(--code-a); }
+.to-research { --hue: var(--nav-r); } .to-papers { --hue: var(--nav-p); } .to-code { --hue: var(--nav-c); } .to-contact { --hue: var(--nav-k); } .to-cv { --hue: var(--nav-cv); }
 .top nav { display: flex; flex-wrap: wrap; gap: 0 clamp(1rem, 2.4vw, 2rem); }
 
 .btn, .seg button {
@@ -156,7 +159,7 @@ output, dd { font-variant-numeric: tabular-nums; }
 .big .hl { color: var(--hl-lead); }
 .hl.code { color: var(--hl-code); }
 .big { font-size: clamp(1.375rem, 2.3vw, 2rem); line-height: 1.3; font-weight: 500; }
-.todo { font-style: normal; color: var(--mark); border: 1.5px dashed; border-radius: .4rem; padding: .35rem .7rem; font-size: .9375rem; display: block; width: fit-content; }
+.todo { font-style: normal; color: var(--todo-fg); background: var(--todo-bg); border: 1.5px dashed var(--todo-line); border-radius: .4rem; padding: .35rem .7rem; font-size: .9375rem; display: block; width: fit-content; }
 
 .story { padding: 0 var(--gutter); margin-top: 12vh; }
 .step { min-height: 125svh; display: flex; align-items: center; }
@@ -224,7 +227,7 @@ dd { margin: 0; font-size: clamp(1.5rem, 2.4vw, 2.125rem); font-weight: 630; lin
   #sdesc { min-height: 0; }
 }
 @media (max-width: 760px) {
-  :root { --blur: 12px; --pad: 1rem; }
+  :root { --blur: 7px; --pad: 1rem; }
   .top { font-size: 1.1875rem; }
   .top .name { font-size: 1.5rem; }
   .top nav { width: 100%; justify-content: space-between; column-gap: .9rem; }
