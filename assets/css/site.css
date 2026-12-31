@@ -24,9 +24,9 @@
   --hb: #74b3ff; --o3: #43d1ad; --na: #f2b648;
 }
 :root[data-plate=positive]:not(.cv) {
-  /* Dark plate only: a fluorescent palette led by green, with cyan, gold, lime and violet beside it. */
-  --green: #4ade80; --cyan: #00e5ff; --soft-cyan: #67e8f9; --gold: #fbbf24; --lime: #a3e635; --lime-yellow: #d9f99d; --violet: #c4a1ff;
-  --nav-r: var(--green); --nav-p: var(--cyan); --nav-c: var(--gold); --nav-k: var(--violet); --nav-text: initial;
+  /* Dark plate only: a fluorescent palette led by green, with cyan, pink, lime and violet beside it. */
+  --green: #4ade80; --cyan: #00e5ff; --soft-cyan: #67e8f9; --pink: #ff7ac6; --lime: #a3e635; --lime-yellow: #d9f99d; --violet: #c4a1ff;
+  --nav-r: var(--green); --nav-p: var(--cyan); --nav-c: var(--pink); --nav-k: var(--violet); --nav-text: initial;
   --hl-lead: var(--cyan); --hl: var(--green); --hl-code: var(--green); --story: var(--green);
   --title: var(--green); --paper-hue: var(--soft-cyan); --venue: var(--lime);
   --code-a: var(--green); --code-b: var(--cyan); --scholar: var(--lime-yellow);
@@ -40,9 +40,9 @@
     --hb: #74b3ff; --o3: #43d1ad; --na: #f2b648;
   }
   :root:not([data-plate=negative]):not(.cv) {
-    /* Dark plate only: a fluorescent palette led by green, with cyan, gold, lime and violet beside it. */
-    --green: #4ade80; --cyan: #00e5ff; --soft-cyan: #67e8f9; --gold: #fbbf24; --lime: #a3e635; --lime-yellow: #d9f99d; --violet: #c4a1ff;
-    --nav-r: var(--green); --nav-p: var(--cyan); --nav-c: var(--gold); --nav-k: var(--violet); --nav-text: initial;
+    /* Dark plate only: a fluorescent palette led by green, with cyan, pink, lime and violet beside it. */
+    --green: #4ade80; --cyan: #00e5ff; --soft-cyan: #67e8f9; --pink: #ff7ac6; --lime: #a3e635; --lime-yellow: #d9f99d; --violet: #c4a1ff;
+    --nav-r: var(--green); --nav-p: var(--cyan); --nav-c: var(--pink); --nav-k: var(--violet); --nav-text: initial;
     --hl-lead: var(--cyan); --hl: var(--green); --hl-code: var(--green); --story: var(--green);
     --title: var(--green); --paper-hue: var(--soft-cyan); --venue: var(--lime);
     --code-a: var(--green); --code-b: var(--cyan); --scholar: var(--lime-yellow);
@@ -85,9 +85,9 @@ a { color: inherit; text-decoration-color: var(--hue, var(--mark)); text-decorat
 :focus-visible { outline: 3px solid var(--mark); outline-offset: 3px; border-radius: 4px; }
 output, dd { font-variant-numeric: tabular-nums; }
 
-.top { display: flex; flex-wrap: wrap; justify-content: space-between; align-items: baseline; gap: .25rem 2rem; padding: 1.1rem var(--gutter); font-size: 1.1875rem; }
+.top { display: flex; flex-wrap: wrap; justify-content: space-between; align-items: baseline; gap: .25rem 2rem; padding: 1.1rem var(--gutter); font-size: 1.3125rem; }
 .top a { text-decoration: none; font-weight: 530; padding: .55rem 0; display: inline-block; }
-.top .name { font-weight: 680; font-size: 1.4375rem; letter-spacing: -.01em; }
+.top .name { font-weight: 680; font-size: 1.625rem; letter-spacing: -.01em; }
 .top nav a { color: var(--nav-text, var(--hue, var(--mark)));   /* light plate: ink; dark plate: each link's own colour */
   text-decoration: underline; text-decoration-color: var(--hue, var(--mark)); text-decoration-thickness: .12em; text-underline-offset: .4em; }
 .top a[aria-current] { font-weight: 680; }
@@ -117,7 +117,7 @@ output, dd { font-variant-numeric: tabular-nums; }
 
 .opening { min-height: calc(100svh - 4.9rem); display: grid; grid-template-columns: minmax(0, 1fr) auto; align-items: end; gap: 2rem; padding: 0 var(--gutter) clamp(1.5rem, 4vw, 3.5rem); }
 .lead { max-width: 46rem; display: grid; gap: 1.4rem; justify-self: start; justify-items: start; }
-.lead p:not(.actions) { font-size: clamp(1.125rem, 1.5vw, 1.375rem); line-height: 1.45; max-width: 34ch; }
+.lead p:not(.actions) { font-size: clamp(1.25rem, 1.85vw, 1.6875rem); line-height: 1.45; max-width: 34ch; }
 .plate { display: grid; gap: .7rem; justify-items: end; }
 .plate p { font-size: .9375rem; }
 #z { display: inline-block; min-width: 2.4em; }
@@ -205,7 +205,8 @@ dd { margin: 0; font-size: clamp(1.5rem, 2.4vw, 2.125rem); font-weight: 630; lin
   #sdesc { min-height: 0; }
 }
 @media (max-width: 760px) {
-  .top { font-size: 1.125rem; }
+  .top { font-size: 1.1875rem; }
+  .top .name { font-size: 1.5rem; }
   .top nav { width: 100%; justify-content: space-between; column-gap: .9rem; }
   .opening { grid-template-columns: minmax(0, 1fr); min-height: calc(100svh - 7.5rem); align-content: end; gap: 1.6rem; }
   .lead { gap: 1rem; }
