@@ -11,6 +11,9 @@
   const Field = window.Field = { time: 0, posterior: 0, marginals: 0, paused: false, ready: false, onclock: null, cost: 0, count: 0 };
   const gl = window.Worker ? canvas.getContext('webgl', { alpha: true, premultipliedAlpha: true, antialias: false }) : null;
   if (!gl) { Field.failed = window.Worker ? 'webgl' : 'worker'; root.classList.add('no-field'); canvas.remove(); axes.remove(); return; }
+  /* The glass panes blur the field only where it is drawn by graphics hardware (site.css); drawn in software, every frame would be slow. */
+  { const x = gl.getExtension('WEBGL_debug_renderer_info'), name = String(gl.getParameter(x ? x.UNMASKED_RENDERER_WEBGL : gl.RENDERER));
+    if (!/swiftshader|llvmpipe|software|basic render/i.test(name)) root.classList.add('blur'); }
 
   const MAX_N = 65536, STEPS = 40, FRAMES = STEPS + 1, RECTS = 12, BUDGET_MS = 8, WINDOW = 60;
   let seedNow = 20260905;

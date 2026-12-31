@@ -8,6 +8,7 @@
   color-scheme: light;
   --glass: #f3f4f1; --ink: #15171a; --soft: #555a60; --line: #c9ccc8; --mark: #c4122f; --on-mark: #fff;
   --hb: #1f5fae; --o3: #00775f; --na: #975700;
+  --frost: rgb(243 244 241 / .58); --frost-dense: rgb(243 244 241 / .86); --frost-edge: rgb(21 23 26 / .1);
   /* Colour roles. The light plate maps them onto the four lines; the dark plate replaces them below. */
   --nav-r: var(--hb); --nav-p: var(--na); --nav-c: var(--o3); --nav-k: var(--mark); --nav-text: var(--ink);
   --hl-lead: var(--hb); --hl: var(--hb); --hl-code: var(--o3); --story: var(--hb);
@@ -17,11 +18,14 @@
   --smooth: auto; --smooth-moz: auto;
   --ease-out: cubic-bezier(0.23, 1, 0.32, 1);
   --gutter: clamp(1.125rem, 4vw, 4rem);
+  --blur: 18px; --pad: clamp(1.25rem, 3vw, 2.25rem);
+  --edge: min(var(--pad), var(--gutter) - .5rem);   /* how far a pane reaches into the page margin */
 }
 :root[data-plate=positive] {
   color-scheme: dark;
   --glass: #0c0d0f; --ink: #eceeea; --soft: #a3a8ab; --line: #34383b; --mark: #4ade80; --on-mark: #04130a;
   --hb: #74b3ff; --o3: #43d1ad; --na: #f2b648;
+  --frost: rgb(12 13 15 / .5); --frost-dense: rgb(12 13 15 / .84); --frost-edge: rgb(236 238 234 / .12);
 }
 :root[data-plate=positive]:not(.cv) {
   /* Dark plate only: a fluorescent palette led by green, with cyan, pink, lime and violet beside it. */
@@ -38,6 +42,7 @@
     color-scheme: dark;
     --glass: #0c0d0f; --ink: #eceeea; --soft: #a3a8ab; --line: #34383b; --mark: #4ade80; --on-mark: #04130a;
     --hb: #74b3ff; --o3: #43d1ad; --na: #f2b648;
+    --frost: rgb(12 13 15 / .5); --frost-dense: rgb(12 13 15 / .84); --frost-edge: rgb(236 238 234 / .12);
   }
   :root:not([data-plate=negative]):not(.cv) {
     /* Dark plate only: a fluorescent palette led by green, with cyan, pink, lime and violet beside it. */
@@ -52,7 +57,7 @@
 }
 /* The CV: black on white in either plate. Same specificity as the plate rules above, so it comes after them. */
 :root.cv { color-scheme: light; --glass: #fff; --ink: #000; --soft: #3d4146; --line: #c9ccc8; --mark: #c4122f; --on-mark: #fff;
-  --hb: #1f5fae; --o3: #00775f; --na: #975700; }
+  --hb: #1f5fae; --o3: #00775f; --na: #975700; --frost: #fff; --frost-dense: #fff; --frost-edge: transparent; }
 [hidden] { display: none !important; }
 * { box-sizing: border-box; min-width: 0; }
 html { background: var(--glass); scroll-padding-top: 2rem; -webkit-text-size-adjust: 100%; }
@@ -68,9 +73,21 @@ canvas#field, canvas#axes { position: fixed; top: 0; left: 0; width: 100%; heigh
 :root[data-plate=positive] .still { background-image: url(../img/plate-positive.webp); }
 @media (prefers-color-scheme: dark) { :root:not([data-plate=negative]) .still { background-image: url(../img/plate-positive.webp); } }
 :root:not(.js) .still, .no-field .still { display: block; }
-:root:not(.js) [data-clear], .no-field [data-clear] { position: relative; }
-:root:not(.js) [data-clear]::before, .no-field [data-clear]::before {   /* under every text, whatever the layout */
-  content: ""; position: absolute; inset: 0; z-index: -1; pointer-events: none; background: var(--glass); box-shadow: 0 0 2.5rem 1.6rem var(--glass); }
+/* Frosted glass: text sits on a tinted, blurred pane and the field runs on underneath, softened.
+   The same panes cover the still when the field cannot run. */
+.glass {
+  background: var(--frost-dense); border: 1px solid var(--frost-edge); padding: var(--pad);
+  margin-inline: calc(-1 * var(--edge));   /* the pane grows outward, so the text keeps its place */
+}
+/* The blur and the rounded corners start only once the field is known to be drawn by graphics hardware (field.js),
+   or over the still. Drawn in software, a rounded pane over the moving field costs seconds of main-thread work on load. */
+.blur .glass, :root:not(.js) .glass, .no-field .glass { border-radius: 1.25rem; }
+.blur .top.glass, :root:not(.js) .top.glass, .no-field .top.glass { border-radius: 1rem; }
+@supports (backdrop-filter: blur(1px)) or (-webkit-backdrop-filter: blur(1px)) {
+  .blur .glass, :root:not(.js) .glass, .no-field .glass {
+    background: var(--frost); -webkit-backdrop-filter: blur(var(--blur)) saturate(1.3); backdrop-filter: blur(var(--blur)) saturate(1.3); }
+}
+@media (prefers-reduced-transparency: reduce) { .glass, .blur .glass, :root:not(.js) .glass, .no-field .glass { background: var(--glass); -webkit-backdrop-filter: none; backdrop-filter: none; } }
 :root:not(.js) .plate, :root:not(.js) .lab, :root:not(.js) .race, :root:not(.js) #lab details, :root:not(.js) [data-bib] { display: none; }
 .nojs { margin-top: 1.2rem; color: var(--soft); }
 .skip { position: absolute; left: -99rem; }
@@ -85,7 +102,8 @@ a { color: inherit; text-decoration-color: var(--hue, var(--mark)); text-decorat
 :focus-visible { outline: 3px solid var(--mark); outline-offset: 3px; border-radius: 4px; }
 output, dd { font-variant-numeric: tabular-nums; }
 
-.top { display: flex; flex-wrap: wrap; justify-content: space-between; align-items: baseline; gap: .25rem 2rem; padding: 1.1rem var(--gutter); font-size: 1.3125rem; }
+.top { display: flex; flex-wrap: wrap; justify-content: space-between; align-items: baseline; gap: .25rem 2rem; font-size: 1.3125rem; }
+.top.glass { margin: .75rem calc(var(--gutter) - var(--edge)) 0; padding: .45rem var(--edge); }   /* the text keeps the page's left edge */
 .top a { text-decoration: none; font-weight: 530; padding: .55rem 0; display: inline-block; }
 .top .name { font-weight: 680; font-size: 1.625rem; letter-spacing: -.01em; }
 .top nav a { color: var(--nav-text, var(--hue, var(--mark)));   /* light plate: ink; dark plate: each link's own colour */
@@ -116,7 +134,7 @@ output, dd { font-variant-numeric: tabular-nums; }
 .controls, .actions { display: flex; flex-wrap: wrap; gap: .6rem; }
 
 .opening { min-height: calc(100svh - 4.9rem); display: grid; grid-template-columns: minmax(0, 1fr) auto; align-items: end; gap: 2rem; padding: 0 var(--gutter) clamp(1.5rem, 4vw, 3.5rem); }
-.lead { max-width: 46rem; display: grid; gap: 1.4rem; justify-self: start; justify-items: start; }
+.lead { max-width: calc(46rem + 2 * var(--pad)); display: grid; gap: 1.4rem; justify-self: start; justify-items: start; }
 .lead p:not(.actions) { font-size: clamp(1.25rem, 1.85vw, 1.6875rem); line-height: 1.45; max-width: 34ch; }
 .plate { display: grid; gap: .7rem; justify-items: end; }
 .plate p { font-size: .9375rem; }
@@ -124,14 +142,15 @@ output, dd { font-variant-numeric: tabular-nums; }
 
 .text { padding: clamp(5rem, 12vw, 10rem) var(--gutter) 0; }
 .col { max-width: 44rem; display: grid; gap: 1.3rem; }
+.col.glass { max-width: calc(44rem + 2 * var(--pad)); }
 .col > h2 { margin-bottom: .6rem; }
 /* About: text and portrait side by side on wide screens; on narrow ones the portrait follows the text. */
 .about { display: grid; gap: 2.5rem; align-items: start; }
 .photo { margin: 0; width: min(18rem, 70vw); }
 .photo img { display: block; width: 100%; height: auto; border-radius: .5rem; background: color-mix(in srgb, var(--ink) 8%, var(--glass)); }
 @media (min-width: 1024px) {
-  .about { grid-template-columns: minmax(0, 44rem) 20rem; column-gap: clamp(3rem, 6vw, 6rem); }
-  .photo { width: 100%; margin-top: 4.6rem; }   /* top of the photo meets the first paragraph, not the heading */
+  .about { grid-template-columns: minmax(0, calc(44rem + 2 * var(--pad))) 20rem; column-gap: clamp(3rem, 6vw, 6rem); }
+  .photo { width: 100%; margin-top: calc(4.6rem + var(--pad)); }   /* top of the photo meets the first paragraph, not the heading */
 }
 .hl { font-weight: 620; color: var(--hl); }
 .big .hl { color: var(--hl-lead); }
@@ -141,7 +160,7 @@ output, dd { font-variant-numeric: tabular-nums; }
 
 .story { padding: 0 var(--gutter); margin-top: 12vh; }
 .step { min-height: 125svh; display: flex; align-items: center; }
-.card { max-width: 25rem; display: grid; gap: 1rem; }
+.card { max-width: calc(25rem + 2 * var(--pad)); display: grid; gap: 1rem; }
 .card p { font-size: 1.1875rem; line-height: 1.5; }
 .card h2 { color: var(--story); }
 
@@ -205,6 +224,7 @@ dd { margin: 0; font-size: clamp(1.5rem, 2.4vw, 2.125rem); font-weight: 630; lin
   #sdesc { min-height: 0; }
 }
 @media (max-width: 760px) {
+  :root { --blur: 12px; --pad: 1rem; }
   .top { font-size: 1.1875rem; }
   .top .name { font-size: 1.5rem; }
   .top nav { width: 100%; justify-content: space-between; column-gap: .9rem; }

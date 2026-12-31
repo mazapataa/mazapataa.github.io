@@ -11,7 +11,11 @@
     const [d, a, b] = LEGS[leg], p = spent / d; return still.matches ? 1 : a + (b - a) * (1 - (1 - p) * (1 - p));
   }
   let shown = 0;
+  /* The glass blurs the moving field on every frame. If frames run slow even so, the panes keep a denser tint and
+     stop blurring: one decision, from the median of 30 frame intervals of the field's own clock. */
+  const gaps = [];
   Field.onclock = dt => {
+    if (gaps.length < 30 && root.classList.contains('blur') && !document.hidden) { gaps.push(dt); if (gaps.length === 30 && gaps.sort((a, b) => a - b)[15] > 0.025) root.classList.remove('blur'); }
     const r = story.getBoundingClientRect(), steps = story.children.length, h = r.height / steps, s = (root.clientHeight / 2 - r.top) / h;   // clientHeight ignores a phone's address bar
     const auto = clock(dt);
     if (s > -0.1 && s < steps + 0.6) {

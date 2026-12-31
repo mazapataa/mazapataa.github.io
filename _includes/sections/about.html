@@ -1,6 +1,6 @@
 {%- assign p = site.data.profile -%}
 <section class="text about" id="about" aria-labelledby="t1">
-  <div class="col" data-clear>
+  <div class="col glass">
     <h2 id="t1">About</h2>
     {%- for a in p.about %}
     {%- if a.todo %}
@@ -14,7 +14,7 @@
     {%- endif %}
   </div>
   {%- if p.photo.src %}
-  <figure class="photo" data-clear>
+  <figure class="photo">
     <img src="{{ p.photo.src | relative_url }}"{% if p.photo.small %} srcset="{{ p.photo.small | relative_url }} 480w, {{ p.photo.src | relative_url }} {{ p.photo.width }}w" sizes="(min-width: 1024px) 20rem, (min-width: 761px) 18rem, 70vw"{% endif %} width="{{ p.photo.width }}" height="{{ p.photo.height }}" alt="{{ p.photo.alt | default: p.name | escape }}" loading="lazy" decoding="async">
   </figure>
   {%- endif %}

@@ -1,7 +1,7 @@
 {%- assign me = site.data.profile.name -%}
 {%- assign scholar = site.data.profile.links | where: "name", "Google Scholar" | first -%}
 <section class="text" id="papers" aria-labelledby="t5">
-  <div class="col papers" data-clear>
+  <div class="col papers glass">
     <h2 id="t5">Papers</h2>
     {%- for p in site.data.papers %}
     <article>

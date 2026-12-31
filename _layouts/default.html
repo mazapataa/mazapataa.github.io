@@ -43,9 +43,9 @@
 <canvas id="axes" aria-hidden="true"></canvas>
 {%- endif %}
 {% assign home = '/' | relative_url %}
-<header class="top">
-  <a class="name" href="{% if page.field %}#top{% else %}{{ home }}{% endif %}" data-clear>{{ site.data.profile.name }}</a>
-  <nav aria-label="Main" data-clear>
+<header class="top glass">
+  <a class="name" href="{% if page.field %}#top{% else %}{{ home }}{% endif %}">{{ site.data.profile.name }}</a>
+  <nav aria-label="Main">
     <a href="{% unless page.field %}{{ home }}{% endunless %}#research" class="to-research">Research</a>
     <a href="{% unless page.field %}{{ home }}{% endunless %}#papers" class="to-papers">Papers</a>
     <a href="{% unless page.field %}{{ home }}{% endunless %}#code" class="to-code">Code</a>
