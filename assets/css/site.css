@@ -1,29 +1,65 @@
 /* Named after photographic plates: a negative shows matter as dark grains on clear glass,
-   a positive shows it as light on black. The two themes are the same picture, inverted. */
+   a positive shows it as light on black. The two themes are the same picture, inverted.
+   The accents are emission lines, each tied to one kind of content:
+   H-alpha red (656 nm) for links and live marks, H-beta blue (486 nm) for research topics,
+   O III green (501 nm) for code and sodium D amber (589 nm) for papers.
+   Each is set for at least 4.5:1 against its ground. */
 :root {
   color-scheme: light;
   --glass: #f3f4f1; --ink: #15171a; --soft: #555a60; --line: #c9ccc8; --mark: #c4122f; --on-mark: #fff;
+  --hb: #1f5fae; --o3: #00775f; --na: #975700;
+  /* Colour roles. The light plate maps them onto the four lines; the dark plate replaces them below. */
+  --nav-r: var(--hb); --nav-p: var(--na); --nav-c: var(--o3); --nav-k: var(--mark); --nav-text: var(--ink);
+  --hl-lead: var(--hb); --hl: var(--hb); --hl-code: var(--o3); --story: var(--hb);
+  --title: var(--ink); --paper-hue: var(--na); --venue: var(--na);
+  --code-a: var(--o3); --code-b: var(--o3); --scholar: var(--ink);
+  --btn-line: var(--ink); --glow: none; --solid-bg: var(--ink); --solid-fg: var(--glass);
+  --smooth: auto; --smooth-moz: auto;
   --ease-out: cubic-bezier(0.23, 1, 0.32, 1);
   --gutter: clamp(1.125rem, 4vw, 4rem);
 }
 :root[data-plate=positive] {
   color-scheme: dark;
-  --glass: #0c0d0f; --ink: #eceeea; --soft: #a3a8ab; --line: #34383b; --mark: #ff6170; --on-mark: #16080a;
+  --glass: #0c0d0f; --ink: #eceeea; --soft: #a3a8ab; --line: #34383b; --mark: #4ade80; --on-mark: #04130a;
+  --hb: #74b3ff; --o3: #43d1ad; --na: #f2b648;
+}
+:root[data-plate=positive]:not(.cv) {
+  /* Dark plate only: a fluorescent palette led by green, with cyan, pink, lime and violet beside it. */
+  --green: #4ade80; --cyan: #00e5ff; --soft-cyan: #67e8f9; --pink: #ff7ac6; --lime: #a3e635; --lime-yellow: #d9f99d; --violet: #c4a1ff;
+  --nav-r: var(--green); --nav-p: var(--cyan); --nav-c: var(--pink); --nav-k: var(--violet); --nav-text: initial;
+  --hl-lead: var(--cyan); --hl: var(--green); --hl-code: var(--green); --story: var(--green);
+  --title: var(--green); --paper-hue: var(--soft-cyan); --venue: var(--lime);
+  --code-a: var(--green); --code-b: var(--cyan); --scholar: var(--lime-yellow);
+  --btn-line: var(--green); --glow: 0 0 .9rem -.15rem rgb(74 222 128 / .45); --solid-bg: var(--green); --solid-fg: #04130a;
+  --smooth: antialiased; --smooth-moz: grayscale;
 }
 @media (prefers-color-scheme: dark) {
   :root:not([data-plate=negative]) {
     color-scheme: dark;
-    --glass: #0c0d0f; --ink: #eceeea; --soft: #a3a8ab; --line: #34383b; --mark: #ff6170; --on-mark: #16080a;
+    --glass: #0c0d0f; --ink: #eceeea; --soft: #a3a8ab; --line: #34383b; --mark: #4ade80; --on-mark: #04130a;
+    --hb: #74b3ff; --o3: #43d1ad; --na: #f2b648;
+  }
+  :root:not([data-plate=negative]):not(.cv) {
+    /* Dark plate only: a fluorescent palette led by green, with cyan, pink, lime and violet beside it. */
+    --green: #4ade80; --cyan: #00e5ff; --soft-cyan: #67e8f9; --pink: #ff7ac6; --lime: #a3e635; --lime-yellow: #d9f99d; --violet: #c4a1ff;
+    --nav-r: var(--green); --nav-p: var(--cyan); --nav-c: var(--pink); --nav-k: var(--violet); --nav-text: initial;
+    --hl-lead: var(--cyan); --hl: var(--green); --hl-code: var(--green); --story: var(--green);
+    --title: var(--green); --paper-hue: var(--soft-cyan); --venue: var(--lime);
+    --code-a: var(--green); --code-b: var(--cyan); --scholar: var(--lime-yellow);
+    --btn-line: var(--green); --glow: 0 0 .9rem -.15rem rgb(74 222 128 / .45); --solid-bg: var(--green); --solid-fg: #04130a;
+    --smooth: antialiased; --smooth-moz: grayscale;
   }
 }
 /* The CV: black on white in either plate. Same specificity as the plate rules above, so it comes after them. */
-:root.cv { color-scheme: light; --glass: #fff; --ink: #000; --soft: #3d4146; --line: #c9ccc8; --mark: #c4122f; --on-mark: #fff; }
+:root.cv { color-scheme: light; --glass: #fff; --ink: #000; --soft: #3d4146; --line: #c9ccc8; --mark: #c4122f; --on-mark: #fff;
+  --hb: #1f5fae; --o3: #00775f; --na: #975700; }
 [hidden] { display: none !important; }
 * { box-sizing: border-box; min-width: 0; }
 html { background: var(--glass); scroll-padding-top: 2rem; -webkit-text-size-adjust: 100%; }
 body {
   margin: 0; color: var(--ink); overflow-x: clip; overflow-wrap: break-word;
   font: 400 1.0625rem/1.6 "Public Sans", system-ui, sans-serif;
+  -webkit-font-smoothing: var(--smooth); -moz-osx-font-smoothing: var(--smooth-moz);
 }
 canvas#field, canvas#axes { position: fixed; top: 0; left: 0; width: 100%; height: 100vh; height: 100lvh; z-index: -1; pointer-events: none; }
 /* Without WebGL, workers or JavaScript: the present-day plate as a still, and clear ground under the text. */
@@ -45,35 +81,43 @@ h1 { font-size: clamp(min(2.3rem, 12vw), 5.4vw, 5rem);   /* at 200% text the hea
 h2 { font-size: clamp(1.75rem, 3vw, 2.75rem); letter-spacing: -.014em; }
 h3 { font-size: 1.25rem; line-height: 1.3; text-wrap: pretty; }
 p { margin: 0; text-wrap: pretty; }
-a { color: inherit; text-decoration-color: var(--mark); text-decoration-thickness: .09em; text-underline-offset: .2em; }
+a { color: inherit; text-decoration-color: var(--hue, var(--mark)); text-decoration-thickness: .09em; text-underline-offset: .2em; }
 :focus-visible { outline: 3px solid var(--mark); outline-offset: 3px; border-radius: 4px; }
 output, dd { font-variant-numeric: tabular-nums; }
 
-.top { display: flex; flex-wrap: wrap; justify-content: space-between; gap: .25rem 2rem; padding: 1.1rem var(--gutter); }
-.top a { text-decoration: none; font-weight: 500; padding: .6rem 0; display: inline-block; }
-.top .name { font-weight: 680; }
+.top { display: flex; flex-wrap: wrap; justify-content: space-between; align-items: baseline; gap: .25rem 2rem; padding: 1.1rem var(--gutter); font-size: 1.3125rem; }
+.top a { text-decoration: none; font-weight: 530; padding: .55rem 0; display: inline-block; }
+.top .name { font-weight: 680; font-size: 1.625rem; letter-spacing: -.01em; }
+.top nav a { color: var(--nav-text, var(--hue, var(--mark)));   /* light plate: ink; dark plate: each link's own colour */
+  text-decoration: underline; text-decoration-color: var(--hue, var(--mark)); text-decoration-thickness: .12em; text-underline-offset: .4em; }
+.top a[aria-current] { font-weight: 680; }
+/* Each section and its menu link share one accent; links elsewhere keep the red. */
+#about, .story { --hue: var(--hb); }
+#papers { --hue: var(--paper-hue); }
+#code { --hue: var(--o3); }
+.to-research { --hue: var(--nav-r); } .to-papers { --hue: var(--nav-p); } .to-code { --hue: var(--nav-c); } .to-contact { --hue: var(--nav-k); }
 .top nav { display: flex; flex-wrap: wrap; gap: 0 clamp(1rem, 2.4vw, 2rem); }
 
 .btn, .seg button {
-  font: inherit; font-weight: 560; color: var(--ink); background: var(--glass); border: 1.5px solid var(--ink);
+  font: inherit; font-weight: 560; color: var(--ink); background: var(--glass); border: 1.5px solid var(--btn-line); box-shadow: var(--glow);
   border-radius: 2rem; padding: .7rem 1.3rem; min-height: 2.75rem; cursor: pointer; text-decoration: none;
   display: inline-flex; align-items: center; justify-content: center;
   transition: transform 160ms var(--ease-out), background-color 160ms ease, border-color 160ms ease, color 160ms ease;
 }
-.btn.solid { background: var(--ink); color: var(--glass); }
+.btn.solid { background: var(--solid-bg); border-color: var(--solid-bg); color: var(--solid-fg); }
 .btn.small { font-size: .9375rem; padding: .45rem 1rem; }
 .btn:active, .seg button:active { transform: scale(.97); }
 .btn:disabled { opacity: .55; cursor: default; transform: none; }
 @media (hover: hover) and (pointer: fine) {
   .btn:hover:not(:disabled) { background: var(--mark); border-color: var(--mark); color: var(--on-mark); }
-  a:not(.btn):hover, .link:hover { color: var(--mark); }
+  a:not(.btn):hover, .link:hover { color: var(--hue, var(--mark)); }
 }
-.link { font: inherit; color: inherit; background: none; border: 0; padding: .5rem 0; margin: -.5rem 0; cursor: pointer; text-decoration: underline; text-decoration-color: var(--mark); text-underline-offset: .2em; }
+.link { font: inherit; color: inherit; background: none; border: 0; padding: .5rem 0; margin: -.5rem 0; cursor: pointer; text-decoration: underline; text-decoration-color: var(--hue, var(--mark)); text-underline-offset: .2em; }
 .controls, .actions { display: flex; flex-wrap: wrap; gap: .6rem; }
 
 .opening { min-height: calc(100svh - 4.9rem); display: grid; grid-template-columns: minmax(0, 1fr) auto; align-items: end; gap: 2rem; padding: 0 var(--gutter) clamp(1.5rem, 4vw, 3.5rem); }
 .lead { max-width: 46rem; display: grid; gap: 1.4rem; justify-self: start; justify-items: start; }
-.lead p:not(.actions) { font-size: clamp(1.125rem, 1.5vw, 1.375rem); line-height: 1.45; max-width: 34ch; }
+.lead p:not(.actions) { font-size: clamp(1.25rem, 1.85vw, 1.6875rem); line-height: 1.45; max-width: 34ch; }
 .plate { display: grid; gap: .7rem; justify-items: end; }
 .plate p { font-size: .9375rem; }
 #z { display: inline-block; min-width: 2.4em; }
@@ -89,6 +133,9 @@ output, dd { font-variant-numeric: tabular-nums; }
   .about { grid-template-columns: minmax(0, 44rem) 20rem; column-gap: clamp(3rem, 6vw, 6rem); }
   .photo { width: 100%; margin-top: 4.6rem; }   /* top of the photo meets the first paragraph, not the heading */
 }
+.hl { font-weight: 620; color: var(--hl); }
+.big .hl { color: var(--hl-lead); }
+.hl.code { color: var(--hl-code); }
 .big { font-size: clamp(1.375rem, 2.3vw, 2rem); line-height: 1.3; font-weight: 500; }
 .todo { font-style: normal; color: var(--mark); border: 1.5px dashed; border-radius: .4rem; padding: .35rem .7rem; font-size: .9375rem; display: block; width: fit-content; }
 
@@ -96,6 +143,7 @@ output, dd { font-variant-numeric: tabular-nums; }
 .step { min-height: 125svh; display: flex; align-items: center; }
 .card { max-width: 25rem; display: grid; gap: 1rem; }
 .card p { font-size: 1.1875rem; line-height: 1.5; }
+.card h2 { color: var(--story); }
 
 .panel { max-width: 76rem; margin-inline: auto; display: grid; gap: 1.75rem; }
 .intro { max-width: 40rem; font-size: 1.1875rem; line-height: 1.5; }
@@ -120,7 +168,7 @@ details p { max-width: 44rem; }
 .side { display: grid; gap: 1.5rem; }
 .seg { display: flex; flex-wrap: wrap; gap: .4rem; }
 .seg button { padding: .45rem 1rem; font-size: .9375rem; }
-.seg button[aria-pressed=true] { background: var(--ink); color: var(--glass); }
+.seg button[aria-pressed=true] { background: var(--solid-bg); border-color: var(--solid-bg); color: var(--solid-fg); }
 #sdesc { min-height: 6.4em; }
 dl { margin: 0; display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 1rem; }
 dt { font-size: .875rem; color: var(--soft); }
@@ -129,6 +177,11 @@ dd { margin: 0; font-size: clamp(1.5rem, 2.4vw, 2.125rem); font-weight: 630; lin
 .papers article { display: grid; gap: .55rem; padding-bottom: 1.6rem; }
 .by, .ref { font-size: .9375rem; color: var(--soft); }
 .by b { color: var(--ink); font-weight: 630; }
+.venue { color: var(--venue); font-weight: 560; }
+.papers h3 a { color: var(--title); }
+.scholar { color: var(--scholar); }
+#code .rows li > a { color: var(--code-a); text-decoration-color: currentColor; }
+#code .rows li:nth-child(even) > a { color: var(--code-b); }
 .nm { display: inline-block; }   /* a name moves to the next line whole (Özgür Akarsu, Garcia-Arroyo); only a name wider than the line wraps */
 .ref { display: flex; flex-wrap: wrap; gap: .3rem 1.4rem; }
 .ref a, .cvlinks a, .cvpapers a, .rows li > a { overflow-wrap: anywhere; }   /* DOIs and repo names at 200% text on 320 px */
@@ -152,7 +205,9 @@ dd { margin: 0; font-size: clamp(1.5rem, 2.4vw, 2.125rem); font-weight: 630; lin
   #sdesc { min-height: 0; }
 }
 @media (max-width: 760px) {
-  .top nav { width: 100%; justify-content: space-between; }
+  .top { font-size: 1.1875rem; }
+  .top .name { font-size: 1.5rem; }
+  .top nav { width: 100%; justify-content: space-between; column-gap: .9rem; }
   .opening { grid-template-columns: minmax(0, 1fr); min-height: calc(100svh - 7.5rem); align-content: end; gap: 1.6rem; }
   .lead { gap: 1rem; }
   .plate { justify-items: start; }

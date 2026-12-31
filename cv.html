@@ -28,7 +28,7 @@ description: "CV of Miguel A. Zapata, PhD student in cosmology at ICF-UNAM: educ
     {%- if a.todo %}
     <p class="todo">To add: {{ a.todo | escape }}.</p>
     {%- else %}
-    <p>{{ a.text | escape }}</p>
+    <p>{{ a.text | remove: "[" | remove: "]" | escape }}</p>
     {%- endif %}
     {%- endfor %}
   </section>
