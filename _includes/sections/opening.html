@@ -1,11 +1,11 @@
 {%- assign p = site.data.profile -%}
 <section class="opening" aria-labelledby="t0">
-  <div class="lead">
-    <h1 id="t0" data-clear>{{ p.headline | escape }}</h1>
-    <p data-clear>{{ p.intro | escape }}</p>
-    <p class="actions" data-clear><a class="btn solid" href="#papers">Read the papers</a><a class="btn" href="#research">How it works</a></p>
+  <div class="lead glass">
+    <h1 id="t0">{{ p.headline | escape }}</h1>
+    <p>{{ p.intro | escape }}</p>
+    <p class="actions"><a class="btn solid" href="#papers">Read the papers</a><a class="btn" href="#research">How it works</a></p>
   </div>
-  <div class="plate" data-clear>
+  <div class="plate glass">
     <p id="readout"><span id="count">65,536</span> particles, redshift <output id="z">19.0</output></p>
     <div class="controls">
       <button class="btn small" id="pause" aria-pressed="false">Pause</button>

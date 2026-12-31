@@ -29,7 +29,7 @@
 {%- assign same = p.links | where_exp: "l", "l.url" | map: "url" %}
 <script type="application/ld+json">{"@context":"https://schema.org","@type":"Person","name":{{ p.name | jsonify }},"url":{{ '/' | absolute_url | jsonify }},"email":{{ p.email | prepend: 'mailto:' | jsonify }},"jobTitle":{{ p.role | jsonify }},{% if p.photo.src %}"image":{{ p.photo.src | absolute_url | jsonify }},{% endif %}"affiliation":{"@type":"Organization","name":{{ p.institute | jsonify }},"address":{"@type":"PostalAddress","addressLocality":{{ place[0] | jsonify }},"addressRegion":{{ place[1] | jsonify }},"addressCountry":{{ place[2] | jsonify }}}},"sameAs":{{ same | jsonify }}}</script>
 {%- endif %}
-<meta name="theme-color" content="{% if page.class == 'cv' %}#ffffff{% else %}#f3f4f1{% endif %}">
+<meta name="theme-color" content="{% if page.class == 'cv' %}#ffffff{% else %}#f8f9fa{% endif %}">
 <link rel="icon" href="{{ '/assets/img/favicon.svg' | relative_url }}" type="image/svg+xml">
 <link rel="stylesheet" href="{{ '/assets/css/font.css' | relative_url }}">
 <link rel="stylesheet" href="{{ '/assets/css/site.css' | relative_url }}">
@@ -43,14 +43,14 @@
 <canvas id="axes" aria-hidden="true"></canvas>
 {%- endif %}
 {% assign home = '/' | relative_url %}
-<header class="top">
-  <a class="name" href="{% if page.field %}#top{% else %}{{ home }}{% endif %}" data-clear>{{ site.data.profile.name }}</a>
-  <nav aria-label="Main" data-clear>
+<header class="top glass">
+  <a class="name" href="{% if page.field %}#top{% else %}{{ home }}{% endif %}">{{ site.data.profile.name }}</a>
+  <nav aria-label="Main">
     <a href="{% unless page.field %}{{ home }}{% endunless %}#research" class="to-research">Research</a>
     <a href="{% unless page.field %}{{ home }}{% endunless %}#papers" class="to-papers">Papers</a>
     <a href="{% unless page.field %}{{ home }}{% endunless %}#code" class="to-code">Code</a>
     <a href="{% unless page.field %}{{ home }}{% endunless %}#contact" class="to-contact">Contact</a>
-    <a href="{{ '/cv/' | relative_url }}"{% if page.url == '/cv/' %} aria-current="page"{% endif %}>CV</a>
+    <a href="{{ '/cv/' | relative_url }}" class="to-cv"{% if page.url == '/cv/' %} aria-current="page"{% endif %}>CV</a>
   </nav>
 </header>
 

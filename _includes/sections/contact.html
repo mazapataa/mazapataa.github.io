@@ -3,7 +3,7 @@
 {%- assign domain = p.email | split: "@" | last | replace_first: ".", ".<wbr>" -%}
 {%- assign missing = p.links | where_exp: "l", "l.todo" | map: "todo" -%}
 <section class="text end" id="contact" aria-labelledby="t9">
-  <div class="col" data-clear>
+  <div class="col glass">
     <h2 id="t9">Write to me</h2>
     <p class="big"><a href="mailto:{{ p.email }}">{{ user }}@<wbr>{{ domain }}</a></p>
     <p class="links">{% for l in p.links %}{% if l.url %}<a href="{{ l.url }}">{{ l.name }}</a>{% endif %}{% endfor %}{% if missing.size > 0 %}<span class="todo">To add: {{ missing | join: ", " }}</span>{% endif %}</p>

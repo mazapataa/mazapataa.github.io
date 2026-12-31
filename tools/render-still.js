@@ -47,5 +47,5 @@ function png(file, glass, ink) {
 }
 const hex = h => [1, 3, 5].map(i => parseInt(h.slice(i, i + 2), 16));
 fs.mkdirSync(out, { recursive: true });
-png(path.join(out, 'plate-negative.png'), hex('#f3f4f1'), hex('#15171a'));  // light: dark grains on clear glass
+png(path.join(out, 'plate-negative.png'), hex('#f8f9fa'), hex('#a50d22'));  // light: crimson grains on clear glass
 png(path.join(out, 'plate-positive.png'), hex('#0c0d0f'), hex('#eceeea'));  // dark: the same plate as a positive
